@@ -6,6 +6,7 @@ public:
 	void Relocate(DirectX::SimpleMath::Vector3 newPos = DebugPosition, DirectX::SimpleMath::Vector3 newTarget = DebugTarget);
 	void SetDebugMode(bool dbMode = true);
 	void ToggleDebugMode();
+	bool isInDebug();
 	DirectX::SimpleMath::Vector3& GetPositionRef();
 	DirectX::SimpleMath::Vector3& GetTargetRef();
 private:

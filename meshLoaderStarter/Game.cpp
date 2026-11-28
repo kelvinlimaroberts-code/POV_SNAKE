@@ -309,10 +309,8 @@ void Game::TakeInputKey()
 	//	W and S dont matter
 	//	A and D change their outcome based on the current direction
 
-
-	switch (player.GetDirection())
+	if (player.GetDirection() == NO_DIR || mCamera.isInDebug())
 	{
-	case NO_DIR:
 		switch ((InputValue)lastKeyPress)
 		{
 		case INPUT_A:
@@ -332,59 +330,64 @@ void Game::TakeInputKey()
 			player.GetDirection() = NORTH_DIR;
 			break;
 		}
-		break;
-	case NORTH_DIR:
-		switch ((InputValue)lastKeyPress)
+	}
+	else
+	{
+		switch (player.GetDirection())
 		{
-		case INPUT_A:
-		case INPUT_a:
-			player.GetDirection() = WEST_DIR;
+		case NORTH_DIR:
+			switch ((InputValue)lastKeyPress)
+			{
+			case INPUT_A:
+			case INPUT_a:
+				player.GetDirection() = WEST_DIR;
+				break;
+			case INPUT_D:
+			case INPUT_d:
+				player.GetDirection() = EAST_DIR;
+				break;
+			}
 			break;
-		case INPUT_D:
-		case INPUT_d:
-			player.GetDirection() = EAST_DIR;
+		case WEST_DIR:
+			switch ((InputValue)lastKeyPress)
+			{
+			case INPUT_A:
+			case INPUT_a:
+				player.GetDirection() = SOUTH_DIR;
+				break;
+			case INPUT_D:
+			case INPUT_d:
+				player.GetDirection() = NORTH_DIR;
+				break;
+			}
+			break;
+		case EAST_DIR:
+			switch ((InputValue)lastKeyPress)
+			{
+			case INPUT_A:
+			case INPUT_a:
+				player.GetDirection() = NORTH_DIR;
+				break;
+			case INPUT_D:
+			case INPUT_d:
+				player.GetDirection() = SOUTH_DIR;
+				break;
+			}
+			break;
+		case SOUTH_DIR:
+			switch ((InputValue)lastKeyPress)
+			{
+			case INPUT_A:
+			case INPUT_a:
+				player.GetDirection() = EAST_DIR;
+				break;
+			case INPUT_D:
+			case INPUT_d:
+				player.GetDirection() = WEST_DIR;
+				break;
+			}
 			break;
 		}
-		break;
-	case WEST_DIR:
-		switch ((InputValue)lastKeyPress)
-		{
-		case INPUT_A:
-		case INPUT_a:
-			player.GetDirection() = SOUTH_DIR;
-			break;
-		case INPUT_D:
-		case INPUT_d:
-			player.GetDirection() = NORTH_DIR;
-			break;
-		}
-		break;
-	case EAST_DIR:
-		switch ((InputValue)lastKeyPress)
-		{
-		case INPUT_A:
-		case INPUT_a:
-			player.GetDirection() = NORTH_DIR;
-			break;
-		case INPUT_D:
-		case INPUT_d:
-			player.GetDirection() = SOUTH_DIR;
-			break;
-		}
-		break;
-	case SOUTH_DIR:
-		switch ((InputValue)lastKeyPress)
-		{
-		case INPUT_A:
-		case INPUT_a:
-			player.GetDirection() = EAST_DIR;
-			break;
-		case INPUT_D:
-		case INPUT_d:
-			player.GetDirection() = WEST_DIR;
-			break;
-		}
-		break;
 	}
 	lastKeyPress = ' ';
 }
@@ -399,6 +402,11 @@ void Game::OutputQuitMessage()
 	{
 		//rip bozo
 		//std::cout << "game over. score = " << player.GetScore();
+	}
+	if (!mCamera.isInDebug()) //set to debug mode so we can see the birdseye view
+	{
+		mCamera.SetDebugMode(true);
+		mCamera.Relocate();
 	}
 }
 

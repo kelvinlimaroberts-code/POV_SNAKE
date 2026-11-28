@@ -26,6 +26,11 @@ void Camera_t::ToggleDebugMode()
 	debugMode = (!debugMode);
 }
 
+bool Camera_t::isInDebug()
+{
+	return debugMode;
+}
+
 DirectX::SimpleMath::Vector3& Camera_t::GetPositionRef()
 {
 	return position;
