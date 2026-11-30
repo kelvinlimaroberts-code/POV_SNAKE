@@ -75,11 +75,12 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m)
     m.UnidentifyItem(segmentIndex->GetPrevPos());       //map deregister snake tail tip
 }
 
-void Snake_t::MoveCamera(const short2& pos, Camera_t& camera)
+void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float timeToTake)
 {
     //MOVE THE CAMERA
     //have its target be the direction we want the snake to face
-    short2 camTrgt = pos;
+    short2 camPos = GetPosition();
+    short2 camTrgt = camPos;
     switch (direction)
     {
     case NORTH_DIR:
@@ -98,7 +99,11 @@ void Snake_t::MoveCamera(const short2& pos, Camera_t& camera)
         camTrgt = { 4,4 };
         break;
     }
-    camera.Relocate(MapPosToVec3(pos), MapPosToVec3(camTrgt));
+
+    if (direction != NO_DIR) //after the player has selected to move
+    {
+        camera.Relocate(MapPosToVec3(camPos), MapPosToVec3(camTrgt));
+    }
 }
 
 

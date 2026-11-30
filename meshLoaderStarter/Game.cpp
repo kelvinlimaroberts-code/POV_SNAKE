@@ -132,6 +132,8 @@ void Game::Update(float dTime)
 	if (GameIsRunning())
 	{
 		elapsedSecs += dTime;
+		player.MoveCamera(mCamera, elapsedSecs, delay);
+
 		//continue to update after the delay timer is up
 		if ( elapsedSecs > delay)
 		{
@@ -141,16 +143,14 @@ void Game::Update(float dTime)
 			{
 				FactorCollisions(nextPos);
 				player.MoveSnake(nextPos, map);
-				player.MoveCamera(nextPos, mCamera);
 			}
 			elapsedSecs = 0.f;
 		}
 
 
-		//lerp idea
+		//original idea
 		
-		//TakeInputKey();
-		//short2 nextPos = player.GetPosition();
+		
 
 		//elapsedSecs += dTime;
 		////continue to update after the delay timer is up
@@ -158,6 +158,8 @@ void Game::Update(float dTime)
 		//{
 		//	if (player.UpdateDesiredPos(nextPos))
 		//	{
+		//      TakeInputKey();
+		//      short2 nextPos = player.GetPosition();
 		//		FactorCollisions(nextPos);
 		//		player.MoveSnake(nextPos, map, mCamera);
 		//	}

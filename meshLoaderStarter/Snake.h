@@ -15,7 +15,7 @@ public:
 	short2 GetPosition();
 	short2 GetPreviousPosition();
 	void MoveSnake(const short2& pos, Map_t& m);
-	void MoveCamera(const short2& pos, Camera_t& camera);
+	void MoveCamera(Camera_t& camera, const float timeTaken, const float timeToTake);
 	bool UpdateDesiredPos(short2&);
 	bool& HasLife();
 	DirectionValue& GetDirection();
