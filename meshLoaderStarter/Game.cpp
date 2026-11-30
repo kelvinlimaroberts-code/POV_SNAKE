@@ -140,7 +140,8 @@ void Game::Update(float dTime)
 			if (player.UpdateDesiredPos(nextPos))
 			{
 				FactorCollisions(nextPos);
-				player.MoveSnake(nextPos, map, mCamera);
+				player.MoveSnake(nextPos, map);
+				player.MoveCamera(nextPos, mCamera);
 			}
 			elapsedSecs = 0.f;
 		}

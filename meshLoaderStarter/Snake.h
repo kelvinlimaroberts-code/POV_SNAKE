@@ -14,7 +14,8 @@ public:
 	~Snake_t();
 	short2 GetPosition();
 	short2 GetPreviousPosition();
-	void MoveSnake(const short2& pos, Map_t& m, Camera_t& cam);
+	void MoveSnake(const short2& pos, Map_t& m);
+	void MoveCamera(const short2& pos, Camera_t& camera);
 	bool UpdateDesiredPos(short2&);
 	bool& HasLife();
 	DirectionValue& GetDirection();

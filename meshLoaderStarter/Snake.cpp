@@ -48,7 +48,7 @@ Snake_t& Snake_t::operator--()
     return *this;
 }
 
-void Snake_t::MoveSnake(const short2& pos, Map_t& m, Camera_t& camera)
+void Snake_t::MoveSnake(const short2& pos, Map_t& m)
 {
     //work from head down the linked list
     mpHead->SetPos(pos);                                //object update head pos
@@ -73,7 +73,10 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m, Camera_t& camera)
         bodyIndex++;                                    //update body index to look at next 
     }
     m.UnidentifyItem(segmentIndex->GetPrevPos());       //map deregister snake tail tip
+}
 
+void Snake_t::MoveCamera(const short2& pos, Camera_t& camera)
+{
     //MOVE THE CAMERA
     //have its target be the direction we want the snake to face
     short2 camTrgt = pos;
