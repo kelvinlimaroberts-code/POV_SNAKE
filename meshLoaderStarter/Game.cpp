@@ -195,6 +195,11 @@ void Game::RenderGame(float dTime)
 	Matrix w = Matrix::CreateRotationY(sinf(mAngle));
 	d3d.GetFX().SetPerObjConsts(d3d.GetDeviceCtx(), w);
 
+
+	//debugging check
+	//only render the head if in debug mode, otherwise it gets in the way
+	mGameObjects[SEGMENT].SetActive(mCamera.isInDebug() || player.GetDirection()==NO_DIR);
+
 	//render all Active Game Objects
 	for (size_t i = 0; i < mGameObjects.size(); i++)
 	{
