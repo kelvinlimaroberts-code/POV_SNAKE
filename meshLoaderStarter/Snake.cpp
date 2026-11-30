@@ -1,6 +1,7 @@
 #include "Snake.h"
 #include "Model.h"
 #include "Camera_t.h"
+#include <cmath>
 
 GameObject_t* Snake_t::BodyParts[gridSize * gridSize];
 
@@ -53,7 +54,7 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m)
     //work from head down the linked list
     mpHead->SetPos(pos);                                //object update head pos
     m.IdentifyAsItem(SNAKE_HEAD, pos);                  //map register head
-    BodyParts[0]->SetPosition(MapPosToVec3(pos));       //world register head
+    BodyParts[0]->SetPosition(Short2ToVec3(pos));       //world register head
     if (mpHead->pNextSegment != nullptr)                //if its not just the head
     {
         m.UnidentifyItem(mpHead->GetPrevPos());         //map deregister previous head position
@@ -67,7 +68,7 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m)
         segmentIndex->pNextSegment->SetPos(segmentIndex->GetPrevPos());
 
         //update world position of the next one, with the previous position of the one selected
-        BodyParts[bodyIndex + 1]->SetPosition(MapPosToVec3(segmentIndex->GetPrevPos()));
+        BodyParts[bodyIndex + 1]->SetPosition(Short2ToVec3(segmentIndex->GetPrevPos()));
 
         segmentIndex = segmentIndex->pNextSegment;      //update the index to be pointing at the next element
         bodyIndex++;                                    //update body index to look at next 
@@ -79,30 +80,38 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
 {
     //MOVE THE CAMERA
     //have its target be the direction we want the snake to face
-    short2 camPos = GetPosition();
-    short2 camTrgt = camPos;
+    float percentageMove = timeTaken / timeToTake;
+    if (percentageMove > 1)
+    {
+        percentageMove = 1;
+    }
+
+    float2 oldCamPos = Short2ToFloat2(GetPreviousPosition());
+    float2 newCamPos = Short2ToFloat2(GetPosition());
+    newCamPos = LerpFloat2(oldCamPos, newCamPos, percentageMove);
+    float2 newCamTrgt = newCamPos;
     switch (direction)
     {
     case NORTH_DIR:
-        camTrgt.x--;
+        newCamTrgt.x--;
         break;
     case WEST_DIR:
-        camTrgt.y--;
+        newCamTrgt.y--;
         break;
     case EAST_DIR:
-        camTrgt.y++;
+        newCamTrgt.y++;
         break;
     case SOUTH_DIR:
-        camTrgt.x++;
+        newCamTrgt.x++;
         break;
     default:
-        camTrgt = { 4,4 };
+        newCamTrgt = { 4,4 };
         break;
     }
 
     if (direction != NO_DIR) //after the player has selected to move
     {
-        camera.Relocate(MapPosToVec3(camPos), MapPosToVec3(camTrgt));
+        camera.Relocate(Float2ToVec3(newCamPos), Float2ToVec3(newCamTrgt));
     }
 }
 
