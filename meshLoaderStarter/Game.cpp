@@ -89,7 +89,7 @@ void Game::LoadGameObjects()
 	//set up body segments
 	for (size_t i = 1; i < GameObjectID::TOTAL - GameObjectID::SEGMENT; i++)
 	{
-		Setup(mGameObjects[GameObjectID::SEGMENT + i], sphereMesh, 0.5f, MapPosToVec3(player.GetPosition()), Vector3(0, 0, 0));
+		Setup(mGameObjects[GameObjectID::SEGMENT + i], sphereMesh, 0.5f, Vector3(-2,-2,-2), Vector3(0, 0, 0));
 		diff.z = (i / (float)(GameObjectID::TOTAL - GameObjectID::SEGMENT)); //make it more blue towards the end of the snake
 		mat.gfxData.Set(diff, amb, spec); //custom colour
 		mGameObjects[GameObjectID::SEGMENT + i].SetOverrideMat(&mat);
@@ -133,18 +133,39 @@ void Game::Update(float dTime)
 	{
 		elapsedSecs += dTime;
 		//continue to update after the delay timer is up
-		if (  elapsedSecs > delay)
+		if ( elapsedSecs > delay)
 		{
 			TakeInputKey();
 			short2 nextPos = player.GetPosition();
-			if (player.ValidSnakeMovement(nextPos))
+			if (player.UpdateDesiredPos(nextPos))
 			{
 				FactorCollisions(nextPos);
 				player.MoveSnake(nextPos, map, mCamera);
-				//move the head game object to the new position
 			}
 			elapsedSecs = 0.f;
 		}
+
+
+		//lerp idea
+		
+		
+		//TakeInputKey();
+		//short2 nextPos = player.GetPosition();
+
+		//elapsedSecs += dTime;
+		////continue to update after the delay timer is up
+		//if ( elapsedSecs > delay)
+		//{
+		//	if (player.ValidSnakeMovement(nextPos))
+		//	{
+		//		FactorCollisions(nextPos);
+		//		player.MoveSnake(nextPos, map, mCamera);
+		//	}
+		//	elapsedSecs = 0.f;
+		//}
+
+		
+
 	}
 	else
 	{
@@ -171,7 +192,6 @@ void Game::RenderGame(float dTime)
 	CreateProjectionMatrix(d3d.GetFX().GetProjectionMatrix(), 0.25f*PI, WinUtil::Get().GetAspectRatio(), 1, 1000.f);
 	Matrix w = Matrix::CreateRotationY(sinf(mAngle));
 	d3d.GetFX().SetPerObjConsts(d3d.GetDeviceCtx(), w);
-
 
 	//render all Active Game Objects
 	for (size_t i = 0; i < mGameObjects.size(); i++)
@@ -245,19 +265,31 @@ void Game::TakeInputKey()
 		{
 		case INPUT_A:
 		case INPUT_a:
-			player.GetDirection() = WEST_DIR;
+			if (player.GetDirection() != EAST_DIR)
+			{
+				player.GetDirection() = WEST_DIR;
+			}
 			break;
 		case INPUT_D:
 		case INPUT_d:
-			player.GetDirection() = EAST_DIR;
+			if (player.GetDirection() != WEST_DIR)
+			{
+				player.GetDirection() = EAST_DIR;
+			}
 			break;
 		case INPUT_S:
 		case INPUT_s:
-			player.GetDirection() = SOUTH_DIR;
+			if (player.GetDirection() != NORTH_DIR)
+			{
+				player.GetDirection() = SOUTH_DIR;
+			}
 			break;
 		case INPUT_W:
 		case INPUT_w:
-			player.GetDirection() = NORTH_DIR;
+			if (player.GetDirection() != SOUTH_DIR)
+			{
+				player.GetDirection() = NORTH_DIR;
+			}
 			break;
 		}
 	}

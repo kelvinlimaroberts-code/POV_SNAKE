@@ -100,7 +100,7 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m, Camera_t& camera)
 
 
 
-bool Snake_t::ValidSnakeMovement(short2& desiredNewPos)
+bool Snake_t::UpdateDesiredPos(short2& desiredNewPos)
 {
     if (direction != NO_DIR)
     {

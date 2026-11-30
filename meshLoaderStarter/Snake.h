@@ -15,7 +15,7 @@ public:
 	short2 GetPosition();
 	short2 GetPreviousPosition();
 	void MoveSnake(const short2& pos, Map_t& m, Camera_t& cam);
-	bool ValidSnakeMovement(short2&);
+	bool UpdateDesiredPos(short2&);
 	bool& HasLife();
 	DirectionValue& GetDirection();
 	const int GetScore() const;
