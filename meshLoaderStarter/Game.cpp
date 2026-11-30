@@ -131,12 +131,31 @@ void Game::Update(float dTime)
 {
 	if (GameIsRunning())
 	{
+		//elapsedSecs += dTime;
+		////continue to update after the delay timer is up
+		//if ( elapsedSecs > delay)
+		//{
+		//	TakeInputKey();
+		//	short2 nextPos = player.GetPosition();
+		//	if (player.UpdateDesiredPos(nextPos))
+		//	{
+		//		FactorCollisions(nextPos);
+		//		player.MoveSnake(nextPos, map, mCamera);
+		//	}
+		//	elapsedSecs = 0.f;
+		//}
+
+
+		//lerp idea
+		
+		
+		TakeInputKey();
+		short2 nextPos = player.GetPosition();
+
 		elapsedSecs += dTime;
 		//continue to update after the delay timer is up
 		if ( elapsedSecs > delay)
 		{
-			TakeInputKey();
-			short2 nextPos = player.GetPosition();
 			if (player.UpdateDesiredPos(nextPos))
 			{
 				FactorCollisions(nextPos);
@@ -144,25 +163,6 @@ void Game::Update(float dTime)
 			}
 			elapsedSecs = 0.f;
 		}
-
-
-		//lerp idea
-		
-		
-		//TakeInputKey();
-		//short2 nextPos = player.GetPosition();
-
-		//elapsedSecs += dTime;
-		////continue to update after the delay timer is up
-		//if ( elapsedSecs > delay)
-		//{
-		//	if (player.ValidSnakeMovement(nextPos))
-		//	{
-		//		FactorCollisions(nextPos);
-		//		player.MoveSnake(nextPos, map, mCamera);
-		//	}
-		//	elapsedSecs = 0.f;
-		//}
 
 		
 
@@ -222,24 +222,6 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 		case 'Q':
 			PostQuitMessage(0);
 			return 0;
-		case 'y':
-			mCamera.GetPositionRef().y += camInc;
-			break;
-		case 'h':
-			mCamera.GetPositionRef().y -= camInc;
-			break;
-		case 'j':
-			mCamera.GetPositionRef().x -= camInc;
-			break;
-		case 'l':
-			mCamera.GetPositionRef().x += camInc;
-			break;
-		case 'i':
-			mCamera.GetPositionRef().z += camInc;
-			break;
-		case 'k':
-			mCamera.GetPositionRef().z -= camInc;
-			break;
 		case ' ':
 			mCamera.ToggleDebugMode();
 			mCamera.Relocate();
