@@ -44,49 +44,6 @@ void Game::LoadGameObjects()
 
 	Material_t mat; //a temporary place to hold material data when we are initialising
 
-
-	////textured lit box
-	//mGameObjects[GameObjectID::BOX].Initialise(cubeMesh);
-	//mGameObjects[GameObjectID::BOX].GetPosition() = Vector3(0, -0.5f, 1);
-	//mGameObjects[GameObjectID::BOX].GetScale() = Vector3(0.5f, 0.5f, 0.5f);
-	//mat = mGameObjects[BOX].GetMesh().GetSubMesh(0).material;
-	//mat.gfxData.Set(Vector4(0.5, 0.5, 0.5, 1), Vector4(1, 1, 1, 0), Vector4(1, 1, 1, 1));
-	//mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "tiles.dds");
-	//mat.texture = "tiles.dds";
-	//mat.flags |= Material::TFlags::TRANSPARENCY;	//this one uses blend factor controlled transparency
-	//mat.SetBlendFactors(0.5, 0.5, 0.5, 1);
-	//mGameObjects[GameObjectID::BOX].SetOverrideMat(&mat);
-
-	////cross - meant to be see through so we want two of them
-	////one is the back of the cross, the other is the front
-	//mGameObjects[GameObjectID::CROSS].Initialise(cubeMesh);
-	//mat.flags &= ~Material::TFlags::TRANSPARENCY;
-	//mGameObjects[GameObjectID::CROSS].GetScale() = Vector3(0.5f, 0.5f, 0.5f);
-	//mGameObjects[GameObjectID::CROSS].GetPosition() = Vector3(1.5f, -0.45f, 1);
-	//mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "cross.dds");
-	//mat.texture = "cross";
-	//mat.flags |= Material::TFlags::ALPHA_TRANSPARENCY;	
-	//mat.flags &= ~Material::TFlags::CCW_WINDING;	//render the back
-	//mGameObjects[GameObjectID::CROSS].SetOverrideMat(&mat);
-
-	//mGameObjects[GameObjectID::CROSS2] = mGameObjects[GameObjectID::CROSS];
-	//mat.flags |= Material::TFlags::CCW_WINDING;	//render the front
-	//mGameObjects[GameObjectID::CROSS2].SetOverrideMat(&mat);
-
-	////window - another see through box so we need two models
-	//mGameObjects[GameObjectID::WINDOW].Initialise(cubeMesh);
-	//mGameObjects[GameObjectID::WINDOW].GetScale() = Vector3(0.75f, 0.75f, 0.75f);
-	//mGameObjects[GameObjectID::WINDOW].GetPosition() = Vector3(-1.75f, 0, 1.25f);
-	//mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "alphaWindow.dds");
-	//mat.texture = "alphawindow";
-	//mat.flags |= Material::TFlags::ALPHA_TRANSPARENCY;
-	//mat.flags &= ~Material::TFlags::CCW_WINDING;	//render the back
-	//mGameObjects[GameObjectID::WINDOW].SetOverrideMat(&mat);
-
-	//mGameObjects[GameObjectID::WINDOW2] = mGameObjects[GameObjectID::WINDOW];
-	//mat.flags |= Material::TFlags::CCW_WINDING;	//render the front
-	//mGameObjects[GameObjectID::WINDOW2].SetOverrideMat(&mat);
-
 	//quad wood floor
 	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gridSize/2, 1, gridSize/2), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
 	mat = mGameObjects[GameObjectID::FLOOR].GetMesh().GetSubMesh(0).material;
@@ -146,9 +103,6 @@ void Game::Initialise()
 {
 	srand(time(0));   //generate seed
 	//identify GRID items ON INIT
-	//place player
-	//player.MoveSnake({ (gridSize - 2) / 2, (gridSize - 2) / 2 }, map);
-	//place apple
 	RegenerateApple();
 
 	//create objects for font rendering
@@ -175,19 +129,6 @@ void Game::Release()
 
 void Game::Update(float dTime)
 {
-	////spin things around
-	//mAngle += dTime * 0.5f;
-	//mModels[Modelid::BOX].GetRotation().y = mAngle;
-
-	//mModels[Modelid::CROSS].GetRotation().y = -mAngle;
-	//mModels[Modelid::CROSS2].GetRotation().y = -mAngle;
-
-	//mModels[Modelid::WINDOW].GetRotation().y = -mAngle * 0.5f;
-	//mModels[Modelid::WINDOW2].GetRotation().y = -mAngle * 0.5f;
-
-
-	//mModels[Modelid::DRAGON].GetRotation().y = mAngle * 2;
-	//mModels[Modelid::OTHER].GetRotation().y = -mAngle * 2;
 	if (GameIsRunning())
 	{
 		elapsedSecs += dTime;
@@ -231,18 +172,7 @@ void Game::RenderGame(float dTime)
 	Matrix w = Matrix::CreateRotationY(sinf(mAngle));
 	d3d.GetFX().SetPerObjConsts(d3d.GetDeviceCtx(), w);
 
-	////main cube - forced transparency under pogram control (blend factors)
-	////update the blend factors and add some spinning spot lights
-	//Vector3 dir = Vector3(1, 0, 0);
-	//Matrix m = Matrix::CreateRotationY(mAngle);
-	//dir = dir.TransformNormal(dir, m);
-	//d3d.GetFX().SetupSpotLight(1, true, mModels[Modelid::BOX].GetPosition(), dir, Vector3(0.2f, 0.05f, 0.05f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f));
-	//dir *= -1;
-	//d3d.GetFX().SetupSpotLight(2, true, mModels[Modelid::BOX].GetPosition(), dir, Vector3(0.05f, 0.2f, 0.05f), Vector3(0.01f, 0.01f, 0.01f), Vector3(0.01f, 0.01f, 0.01f));
-	//float d = sinf(mAngle)*0.5f + 0.5f;
-	//mModels[Modelid::BOX].HasOverrideMat()->SetBlendFactors(d, d, d, 1);
 
-	
 	//render all Active Game Objects
 	for (size_t i = 0; i < mGameObjects.size(); i++)
 	{

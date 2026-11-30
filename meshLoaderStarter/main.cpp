@@ -29,7 +29,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance,
 {
 	//setup windows
 	int w(1024), h(768);
-	if (!WinUtil::Get().InitMainWindow(w, h, hInstance, "Fezzy", MainWndProc, true))
+	if (!WinUtil::Get().InitMainWindow(w, h, hInstance, "POV SNAKE", MainWndProc, true))
 		assert(false);
 	//setup d3d
 	MyD3D d3d;
