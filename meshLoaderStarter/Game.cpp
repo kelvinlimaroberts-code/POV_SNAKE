@@ -45,7 +45,7 @@ void Game::LoadGameObjects()
 	Material_t mat; //a temporary place to hold material data when we are initialising
 
 	//quad wood floor
-	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gridSize/2, 1, gridSize/2), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
+	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gridSize/2-1, 1, gridSize/2-1), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
 	mat = mGameObjects[GameObjectID::FLOOR].GetMesh().GetSubMesh(0).material;
 	mat.gfxData.Set(Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 1));
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "floor.dds");
@@ -142,7 +142,10 @@ void Game::Update(float dTime)
 			if (player.UpdateDesiredPos(nextPos))
 			{
 				FactorCollisions(nextPos);
-				player.MoveSnake(nextPos, map);
+				if (player.HasLife())
+				{
+					player.MoveSnake(nextPos, map);
+				}
 			}
 			elapsedSecs = 0.f;
 		}
@@ -384,7 +387,6 @@ void Game::FactorCollisions(short2 nextPos)
 	case SNAKE_BODY:
 		player.HasLife() = false;
 		break;
-	
 	}
 }
 
