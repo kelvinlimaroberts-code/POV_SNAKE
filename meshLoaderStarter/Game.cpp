@@ -148,7 +148,6 @@ void Game::Update(float dTime)
 
 		//lerp idea
 		
-		
 		//TakeInputKey();
 		//short2 nextPos = player.GetPosition();
 
