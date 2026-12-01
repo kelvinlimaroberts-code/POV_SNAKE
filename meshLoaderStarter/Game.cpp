@@ -139,7 +139,6 @@ void Game::Update(float dTime)
 		{
 			TakeInputKey();
 			short2 nextPos = player.GetPosition();
-			FactorCollisions(nextPos);
 			if (player.HasLife())
 			{
 				if (player.UpdateDesiredPos(nextPos))
@@ -147,6 +146,7 @@ void Game::Update(float dTime)
 					player.MoveSnake(nextPos, map);
 				}
 			}
+			FactorCollisions(nextPos);
 			elapsedSecs = 0.f;
 		}
 
