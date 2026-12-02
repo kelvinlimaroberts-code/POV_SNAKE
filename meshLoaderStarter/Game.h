@@ -1,8 +1,11 @@
 #ifndef GAME_H
 #define GAME_H
 #pragma once
+//https://github.com/microsoft/DirectXTK/wiki/Adding-audio-to-your-project
+//https://github.com/microsoft/DirectXTK/wiki/Creating-and-playing-sounds
 #include <cstdlib>      //for random
 #include <ctime>        //for seed
+#include <Audio.h>		//for audio
 
 #include <future>
 #include "SpriteBatch.h"
@@ -15,7 +18,6 @@
 
 #include "Snake.h"
 #include "Camera_t.h"
-
 
 
 enum InputValue
@@ -76,6 +78,11 @@ private:
 	//game management
 	const float delay = 0.25f;
 	float elapsedSecs = 0.0f;
+
+	//sounds
+	std::unique_ptr<DirectX::AudioEngine> m_audEngine;
+	std::unique_ptr<DirectX::SoundEffect> m_backingTrack;
+
 
 	//load all models
 	void LoadGameObjects();

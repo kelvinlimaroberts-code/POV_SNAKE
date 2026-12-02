@@ -1,7 +1,16 @@
+// https://www.youtube.com/watch?v=zOljIjBJvRI
+//https://learn.microsoft.com/en-us/previous-versions/dd743680(v=vs.85)
+//Music written by Luca Charlie Mellor
+
+
+
 #include "WindowUtils.h"
 #include "D3D.h"
 #include "Game.h"
 #include "GeometryBuilder.h"
+
+
+
 
 using namespace std;
 using namespace DirectX;
@@ -114,10 +123,25 @@ void Game::Initialise()
 
 
 	LoadGameObjects();
+
+	//load sounds manager
+	AUDIO_ENGINE_FLAGS eflags = AudioEngine_Default;
+#ifdef _DEBUG
+	eflags |= AudioEngine_Debug;
+#endif
+	m_audEngine = std::make_unique<AudioEngine>(eflags);
+
+	//load music
+	m_backingTrack = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/goofy ahh beat.wav");
+	m_backingTrack->Play();
 }
 
 void Game::Release()
 {
+	if (m_audEngine)
+	{
+		m_audEngine->Suspend();
+	}
 	//tidy up
 	delete mpFontBatch;
 	mpFontBatch = nullptr;
@@ -381,6 +405,7 @@ void Game::FactorCollisions(short2 nextPos)
 		break;
 	case APPLE:
 		map.AppleEaten() = true;
+		//PlaySound(TEXT("data/Sounds/CRUNCH.wav"), NULL, SND_FILENAME | SND_ASYNC | SND_NOSTOP);
 		RegenerateApple();
 		++player;
 		break;
