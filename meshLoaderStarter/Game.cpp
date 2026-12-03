@@ -173,28 +173,6 @@ void Game::Update(float dTime)
 			FactorCollisions(nextPos);
 			elapsedSecs = 0.f;
 		}
-
-
-		//original idea
-		
-		
-
-		//elapsedSecs += dTime;
-		////continue to update after the delay timer is up
-		//if ( elapsedSecs > delay)
-		//{
-		//	if (player.UpdateDesiredPos(nextPos))
-		//	{
-		//      TakeInputKey();
-		//      short2 nextPos = player.GetPosition();
-		//		FactorCollisions(nextPos);
-		//		player.MoveSnake(nextPos, map, mCamera);
-		//	}
-		//	elapsedSecs = 0.f;
-		//}
-
-		
-
 	}
 	else
 	{

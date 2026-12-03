@@ -1,11 +1,15 @@
 #ifndef GAME_H
 #define GAME_H
 #pragma once
+#define _USE_MATH_DEFINES
 //https://github.com/microsoft/DirectXTK/wiki/Adding-audio-to-your-project
 //https://github.com/microsoft/DirectXTK/wiki/Creating-and-playing-sounds
 #include <cstdlib>      //for random
 #include <ctime>        //for seed
-#include <Audio.h>		//for audio
+#include <math.h>		//for pi
+#include <cmath>		//for pi
+//for audio
+#include <AudioEngine.cpp>
 
 #include <future>
 #include "SpriteBatch.h"
