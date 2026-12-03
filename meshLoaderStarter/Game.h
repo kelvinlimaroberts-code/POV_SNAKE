@@ -58,7 +58,7 @@ public:
 
 	//stick all gameObjects in a vector and use an enum to index them
 	std::vector<GameObject_t> mGameObjects;
-	static constexpr int TotalSegments = gridSize*gridSize;
+	static constexpr int TotalSegments = gGridSize*gGridSize;
 	enum GameObjectID { FLOOR, ORANGE, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
 
 private:
@@ -69,14 +69,14 @@ private:
 	DirectX::SpriteBatch *mpFontBatch = nullptr;
 	DirectX::SpriteFont *mpFont = nullptr;
 
-	//meber variables from prototpye
+	bool mGameOverDisplayed = false;
 	//map
 	Map_t map;
 	//inputs
 	char lastKeyPress = ' ';
 	InputValue lastValidInput = INPUT_NONE;
 	//player
-	Snake_t player;
+	Snake_t mPlayer;
 	//apple
 	short2 applePos = { 1,1 };
 	//game management
@@ -86,6 +86,10 @@ private:
 	//sounds
 	std::unique_ptr<DirectX::AudioEngine> m_audEngine;
 	std::unique_ptr<DirectX::SoundEffect> m_backingTrack;
+	std::unique_ptr<DirectX::SoundEffectInstance> m_backingLoop;
+	std::unique_ptr<DirectX::SoundEffect> m_crunch;
+	std::unique_ptr<DirectX::SoundEffect> m_win;
+	std::unique_ptr<DirectX::SoundEffect> m_lose;
 
 
 	//load all models
@@ -96,7 +100,7 @@ private:
 	//member function from 
 
 	void TakeInputKey();		
-	void OutputQuitMessage();  //needs editing
+	void OutputQuitMessage();
 	bool GameIsRunning();
 	void FactorCollisions(short2 nextPos);
 	void GenerateRandomPos(short2&);

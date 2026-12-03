@@ -3,13 +3,13 @@
 #include "Camera_t.h"
 #include <cmath>
 
-GameObject_t* Snake_t::BodyParts[gridSize * gridSize];
+GameObject_t* Snake_t::BodyParts[gGridSize * gGridSize];
 
 Snake_t::Snake_t()
 {
 	mpHead = new Segment_t(nullptr, 0);
 	mpHead->SetID(SNAKE_HEAD);
-    mpHead->SetPos({ gridSize / 2, gridSize / 2 });
+    mpHead->SetPos({ gGridSize / 2, gGridSize / 2 });
 }
 
 Snake_t::~Snake_t()

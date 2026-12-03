@@ -1,5 +1,4 @@
-// https://www.youtube.com/watch?v=zOljIjBJvRI
-//https://learn.microsoft.com/en-us/previous-versions/dd743680(v=vs.85)
+// https://github.com/microsoft/DirectXTK/wiki/Creating-and-playing-sounds
 //Music written by Luca Charlie Mellor
 
 
@@ -54,7 +53,7 @@ void Game::LoadGameObjects()
 	Material_t mat; //a temporary place to hold material data when we are initialising
 
 	//quad wood floor
-	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gridSize/2-1, 1, gridSize/2-1), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
+	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gGridSize/2-1, 1, gGridSize/2-1), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
 	mat = mGameObjects[GameObjectID::FLOOR].GetMesh().GetSubMesh(0).material;
 	mat.gfxData.Set(Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 1));
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "floor.dds");
@@ -85,7 +84,7 @@ void Game::LoadGameObjects()
 	
 	//the segments
 	//set up head segment
-	Setup(mGameObjects[GameObjectID::SEGMENT], sphereMesh, 0.5f, Short2ToVec3(player.GetPosition()), Vector3(0, 0, 0));
+	Setup(mGameObjects[GameObjectID::SEGMENT], sphereMesh, 0.5f, Short2ToVec3(mPlayer.GetPosition()), Vector3(0, 0, 0));
 	mat = mGameObjects[GameObjectID::SEGMENT].GetMesh().GetSubMesh(0).material;
 	Vector4 diff, amb, spec;
 	diff = Vector4(0.2f, 0.9f, 0.2f, 0);
@@ -94,7 +93,7 @@ void Game::LoadGameObjects()
 	mat.gfxData.Set(diff, amb , spec); //green
 	mGameObjects[GameObjectID::SEGMENT].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::SEGMENT].SetActive();
-	player.BodyParts[0] = &mGameObjects[GameObjectID::SEGMENT]; //put the segment body object into the array of body parts
+	mPlayer.BodyParts[0] = &mGameObjects[GameObjectID::SEGMENT]; //put the segment body object into the array of body parts
 	//set up body segments
 	for (size_t i = 1; i < GameObjectID::TOTAL - GameObjectID::SEGMENT; i++)
 	{
@@ -103,7 +102,7 @@ void Game::LoadGameObjects()
 		mat.gfxData.Set(diff, amb, spec); //custom colour
 		mGameObjects[GameObjectID::SEGMENT + i].SetOverrideMat(&mat);
 		//mGameObjects[GameObjectID::SEGMENT + i].SetActive();
-		player.BodyParts[i] = &mGameObjects[GameObjectID::SEGMENT + i]; //put the segment body object into the array of body parts
+		mPlayer.BodyParts[i] = &mGameObjects[GameObjectID::SEGMENT + i]; //put the segment body object into the array of body parts
 	}
 
 }
@@ -133,16 +132,27 @@ void Game::Initialise()
 
 	//load music
 	m_backingTrack = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/goofy ahh beat.wav");
-	m_backingTrack->Play();
+	m_backingLoop = m_backingTrack->CreateInstance();
+	m_backingLoop->Play(true);
+	m_crunch = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/CRUNCH.wav");
+	m_win = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/win.wav");
+	m_lose = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/death.wav");
 }
 
 void Game::Release()
 {
+	//tidy audio
 	if (m_audEngine)
 	{
 		m_audEngine->Suspend();
 	}
-	//tidy up
+	m_backingLoop.reset();
+	m_backingTrack.reset();
+	m_crunch.reset();
+	m_win.reset();
+	m_lose.reset();
+
+	//tidy up rest
 	delete mpFontBatch;
 	mpFontBatch = nullptr;
 	delete mpFont;
@@ -156,18 +166,18 @@ void Game::Update(float dTime)
 	if (GameIsRunning())
 	{
 		elapsedSecs += dTime;
-		player.MoveCamera(mCamera, elapsedSecs, delay);
+		mPlayer.MoveCamera(mCamera, elapsedSecs, delay);
 
 		//continue to update after the delay timer is up
 		if ( elapsedSecs > delay)
 		{
 			TakeInputKey();
-			short2 nextPos = player.GetPosition();
-			if (player.HasLife())
+			short2 nextPos = mPlayer.GetPosition();
+			if (mPlayer.HasLife())
 			{
-				if (player.UpdateDesiredPos(nextPos))
+				if (mPlayer.UpdateDesiredPos(nextPos))
 				{
-					player.MoveSnake(nextPos, map);
+					mPlayer.MoveSnake(nextPos, map);
 				}
 			}
 			FactorCollisions(nextPos);
@@ -176,7 +186,12 @@ void Game::Update(float dTime)
 	}
 	else
 	{
-		OutputQuitMessage();
+		if (!mGameOverDisplayed)
+		{
+			//if the game over message hasn'talready been displayed yet, then show it
+			//otherwise don't, because it only needs to be calculated/displayed once
+			OutputQuitMessage();
+		}
 	}
 	
 }
@@ -203,7 +218,7 @@ void Game::RenderGame(float dTime)
 
 	//debugging check
 	//only render the head if in debug mode, otherwise it gets in the way
-	mGameObjects[SEGMENT].SetActive(mCamera.isInDebug() || player.GetDirection()==NO_DIR);
+	mGameObjects[SEGMENT].SetActive(mCamera.isInDebug() || mPlayer.GetDirection()==NO_DIR);
 
 	//render all Active Game Objects
 	for (size_t i = 0; i < mGameObjects.size(); i++)
@@ -253,54 +268,54 @@ void Game::TakeInputKey()
 	//	W and S dont matter
 	//	A and D change their outcome based on the current direction
 
-	if (player.GetDirection() == NO_DIR || mCamera.isInDebug())
+	if (mPlayer.GetDirection() == NO_DIR || mCamera.isInDebug())
 	{
 		switch ((InputValue)lastKeyPress)
 		{
 		case INPUT_A:
 		case INPUT_a:
-			if (player.GetDirection() != EAST_DIR)
+			if (mPlayer.GetDirection() != EAST_DIR)
 			{
-				player.GetDirection() = WEST_DIR;
+				mPlayer.GetDirection() = WEST_DIR;
 			}
 			break;
 		case INPUT_D:
 		case INPUT_d:
-			if (player.GetDirection() != WEST_DIR)
+			if (mPlayer.GetDirection() != WEST_DIR)
 			{
-				player.GetDirection() = EAST_DIR;
+				mPlayer.GetDirection() = EAST_DIR;
 			}
 			break;
 		case INPUT_S:
 		case INPUT_s:
-			if (player.GetDirection() != NORTH_DIR)
+			if (mPlayer.GetDirection() != NORTH_DIR)
 			{
-				player.GetDirection() = SOUTH_DIR;
+				mPlayer.GetDirection() = SOUTH_DIR;
 			}
 			break;
 		case INPUT_W:
 		case INPUT_w:
-			if (player.GetDirection() != SOUTH_DIR)
+			if (mPlayer.GetDirection() != SOUTH_DIR)
 			{
-				player.GetDirection() = NORTH_DIR;
+				mPlayer.GetDirection() = NORTH_DIR;
 			}
 			break;
 		}
 	}
 	else
 	{
-		switch (player.GetDirection())
+		switch (mPlayer.GetDirection())
 		{
 		case NORTH_DIR:
 			switch ((InputValue)lastKeyPress)
 			{
 			case INPUT_A:
 			case INPUT_a:
-				player.GetDirection() = WEST_DIR;
+				mPlayer.GetDirection() = WEST_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				player.GetDirection() = EAST_DIR;
+				mPlayer.GetDirection() = EAST_DIR;
 				break;
 			}
 			break;
@@ -309,11 +324,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				player.GetDirection() = SOUTH_DIR;
+				mPlayer.GetDirection() = SOUTH_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				player.GetDirection() = NORTH_DIR;
+				mPlayer.GetDirection() = NORTH_DIR;
 				break;
 			}
 			break;
@@ -322,11 +337,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				player.GetDirection() = NORTH_DIR;
+				mPlayer.GetDirection() = NORTH_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				player.GetDirection() = SOUTH_DIR;
+				mPlayer.GetDirection() = SOUTH_DIR;
 				break;
 			}
 			break;
@@ -335,11 +350,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				player.GetDirection() = EAST_DIR;
+				mPlayer.GetDirection() = EAST_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				player.GetDirection() = WEST_DIR;
+				mPlayer.GetDirection() = WEST_DIR;
 				break;
 			}
 			break;
@@ -350,12 +365,15 @@ void Game::TakeInputKey()
 
 void Game::OutputQuitMessage()
 {
-	if (player.GetScore() >= gridSize * gridSize)
+	m_backingLoop->Pause();
+	if (mPlayer.GetScore() >= gGridSize * gGridSize)
 	{
+		m_win->Play();
 		//display you win yippee
 	}
 	else
 	{
+		m_lose->Play();
 		//rip bozo
 		//std::cout << "game over. score = " << player.GetScore();
 	}
@@ -364,11 +382,13 @@ void Game::OutputQuitMessage()
 		mCamera.SetDebugMode(true);
 		mCamera.Relocate();
 	}
+
+	mGameOverDisplayed = true;
 }
 
 bool Game::GameIsRunning()
 {
-	return player.HasLife() && player.GetScore()<gridSize*gridSize;
+	return mPlayer.HasLife() && mPlayer.GetScore()<gGridSize*gGridSize;
 }
 
 
@@ -379,16 +399,16 @@ void Game::FactorCollisions(short2 nextPos)
 	switch (map.GetIdentityOfItem(nextPos))
 	{
 	case WALL:
-		player.HasLife() = false;
+		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
 		map.AppleEaten() = true;
-		//PlaySound(TEXT("data/Sounds/CRUNCH.wav"), NULL, SND_FILENAME | SND_ASYNC | SND_NOSTOP);
+		m_crunch->Play();
 		RegenerateApple();
-		++player;
+		++mPlayer;
 		break;
 	case SNAKE_BODY:
-		player.HasLife() = false;
+		mPlayer.HasLife() = false;
 		break;
 	}
 }
@@ -398,8 +418,8 @@ void Game::FactorCollisions(short2 nextPos)
 void Game::GenerateRandomPos(short2& pos)
 {
 	//return x and y as a value between 1 and gridSize-1
-	pos.x = (rand() % gridSize - 1) + 1;
-	pos.y = (rand() % gridSize - 1) + 1;
+	pos.x = (rand() % gGridSize - 1) + 1;
+	pos.y = (rand() % gGridSize - 1) + 1;
 }
 
 void Game::RegenerateApple()

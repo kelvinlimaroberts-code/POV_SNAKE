@@ -12,7 +12,7 @@ public:
 	char GetDisplayValueAt(short2 pos);
 
 private:
-	Tile_t mapGrid[gridSize][gridSize];
+	Tile_t mapGrid[gGridSize][gGridSize];
 	bool appleEaten = true;
 };
 

@@ -3,15 +3,15 @@
 Map_t::Map_t()
 {
     //IDENTIFY walls
-    for (short y = 0; y < gridSize; y++) //fill first and last rows as walls (y)
+    for (short y = 0; y < gGridSize; y++) //fill first and last rows as walls (y)
     {
         IdentifyAsItem(WALL, { 0, y });
-        IdentifyAsItem(WALL, { gridSize - 1, y });
+        IdentifyAsItem(WALL, { gGridSize - 1, y });
     }
-    for (short x = 1; x < gridSize; x++) //fill first and last columns as walls (x)
+    for (short x = 1; x < gGridSize; x++) //fill first and last columns as walls (x)
     {
         IdentifyAsItem(WALL, { x, 0 });
-        IdentifyAsItem(WALL, { x, gridSize - 1 });
+        IdentifyAsItem(WALL, { x, gGridSize - 1 });
     }
 }
 

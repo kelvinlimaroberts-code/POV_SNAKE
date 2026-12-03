@@ -24,7 +24,7 @@ public:
 	Snake_t& operator++();
 	Snake_t& operator--();
 
-	static GameObject_t* BodyParts[gridSize * gridSize]; 
+	static GameObject_t* BodyParts[gGridSize * gGridSize]; 
 private:
 	void IncrementScore();
 	Segment_t* GetTail();

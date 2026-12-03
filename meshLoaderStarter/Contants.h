@@ -16,7 +16,7 @@ struct float2
 //MAP CONSTANTS
 constexpr short tileSize = 1;
 
-constexpr short gridSize = 22;
+constexpr short gGridSize = 22;
 
 
 //TILE CONSTANTS
@@ -28,8 +28,8 @@ enum DirectionValue { NO_DIR, NORTH_DIR, WEST_DIR, EAST_DIR, SOUTH_DIR };
 
 ////useful funcs
 static float2 Short2ToFloat2(short2 xy) { return float2{(float)xy.x, (float)xy.y}; }
-static DirectX::SimpleMath::Vector3 Short2ToVec3(short2 xy) { return DirectX::SimpleMath::Vector3(xy.x - gridSize / 2.f + tileSize / 2.f, 0, xy.y - gridSize / 2.f + tileSize / 2.f); }
-static DirectX::SimpleMath::Vector3 Float2ToVec3(float2 xy) { return DirectX::SimpleMath::Vector3(xy.x - gridSize / 2.f + tileSize / 2.f, 0, xy.y - gridSize / 2.f + tileSize / 2.f); }
+static DirectX::SimpleMath::Vector3 Short2ToVec3(short2 xy) { return DirectX::SimpleMath::Vector3(xy.x - gGridSize / 2.f + tileSize / 2.f, 0, xy.y - gGridSize / 2.f + tileSize / 2.f); }
+static DirectX::SimpleMath::Vector3 Float2ToVec3(float2 xy) { return DirectX::SimpleMath::Vector3(xy.x - gGridSize / 2.f + tileSize / 2.f, 0, xy.y - gGridSize / 2.f + tileSize / 2.f); }
 static float2 LerpFloat2(float2 a, float2 b, float t)
 {
 	float2 result;
