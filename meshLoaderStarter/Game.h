@@ -8,8 +8,8 @@
 #include <ctime>        //for seed
 #include <math.h>		//for pi
 #include <cmath>		//for pi
-//for audio
-#include <AudioEngine.cpp>
+
+#include <Audio.h> //for audio
 
 #include <future>
 #include "SpriteBatch.h"
