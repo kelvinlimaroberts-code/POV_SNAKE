@@ -177,7 +177,7 @@ void Game::Update(float dTime)
 			{
 				if (mPlayer.UpdateDesiredPos(nextPos))
 				{
-					mPlayer.MoveSnake(nextPos, map);
+					mPlayer.MoveSnake(nextPos, mMap);
 				}
 			}
 			FactorCollisions(nextPos);
@@ -188,7 +188,7 @@ void Game::Update(float dTime)
 	{
 		if (!mGameOverDisplayed)
 		{
-			//if the game over message hasn'talready been displayed yet, then show it
+			//if the game over message hasn't already been displayed yet, then show it
 			//otherwise don't, because it only needs to be calculated/displayed once
 			OutputQuitMessage();
 		}
@@ -396,13 +396,13 @@ void Game::FactorCollisions(short2 nextPos)
 {
 	//now check collisions between things
 		//check wall collision
-	switch (map.GetIdentityOfItem(nextPos))
+	switch (mMap.GetIdentityOfItem(nextPos))
 	{
 	case WALL:
 		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
-		map.AppleEaten() = true;
+		mMap.AppleEaten() = true;
 		m_crunch->Play();
 		RegenerateApple();
 		++mPlayer;
@@ -424,16 +424,16 @@ void Game::GenerateRandomPos(short2& pos)
 
 void Game::RegenerateApple()
 {
-	if (map.AppleEaten())
+	if (mMap.AppleEaten())
 	{
 		short2 prevPos = applePos;
 		do
 		{
 			GenerateRandomPos(applePos);
 			// make sure that the desired new position for the apple is in an empty spot
-		} while (map.GetIdentityOfItem(applePos) != GridItem::EMPTY);  
-		map.UnidentifyItem(prevPos);
-		map.IdentifyAsItem(APPLE, applePos);
+		} while (mMap.GetIdentityOfItem(applePos) != GridItem::EMPTY);  
+		mMap.UnidentifyItem(prevPos);
+		mMap.IdentifyAsItem(APPLE, applePos);
 
 		if (mGameObjects.size() > 0) //check if there is a possible game object to move?
 		{
@@ -442,7 +442,7 @@ void Game::RegenerateApple()
 				mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
 			}
 		}
-		map.AppleEaten() = false;
+		mMap.AppleEaten() = false;
 	}
 }
 

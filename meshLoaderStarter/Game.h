@@ -71,7 +71,7 @@ private:
 
 	bool mGameOverDisplayed = false;
 	//map
-	Map_t map;
+	Map_t mMap;
 	//inputs
 	char lastKeyPress = ' ';
 	InputValue lastValidInput = INPUT_NONE;

@@ -35,6 +35,7 @@ private:
 	bool snakeAlive = true;
 	DirectionValue mCurrentDirection = NO_DIR;
 	DirectionValue mPreviousDirection = NO_DIR;
+	bool turnedHead = false;
 	int score = 0;
 };
 

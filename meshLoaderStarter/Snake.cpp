@@ -91,8 +91,10 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
     float2 oldCamPos = Short2ToFloat2(GetPreviousPosition());
     float2 newCamPos = Short2ToFloat2(GetPosition());
     newCamPos = LerpFloat2(oldCamPos, newCamPos, percentageMove);
+
+
     float2 newCamTrgt = newCamPos;
-    switch (mCurrentDirection)
+    switch (mCurrentDirection)                  //calculate new cam target
     {
     case NORTH_DIR:
         newCamTrgt.x--;
@@ -107,9 +109,36 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
         newCamTrgt.x++;
         break;
     default:
-        newCamTrgt = { 4,4 };
+        newCamTrgt = { 4,4 };  //a random number to make sure that the cam target and the cam pos arnt the same
         break;
     }
+
+    float2 oldCamTrgt = oldCamPos;
+    switch (mPreviousDirection)                 //calculate old cam target
+    {
+    case NORTH_DIR:
+        oldCamTrgt.x--;
+        break;
+    case WEST_DIR:
+        oldCamTrgt.y--;
+        break;
+    case EAST_DIR:
+        oldCamTrgt.y++;
+        break;
+    case SOUTH_DIR:
+        oldCamTrgt.x++;
+        break;
+    default:
+        oldCamTrgt = newCamTrgt;  //a random number to make sure that the cam target and the cam pos arnt the same
+        break;
+    }
+
+    if (!turnedHead)
+    {
+        newCamTrgt = LerpFloat2(oldCamTrgt, newCamTrgt, percentageMove);
+        turnedHead = true;
+    }
+
 
     if (mCurrentDirection != NO_DIR) //after the player has selected to move
     {
