@@ -80,6 +80,8 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
 {
     //MOVE THE CAMERA
     //have its target be the direction we want the snake to face
+
+    //percentage the camera has moved across to the next tile
     float percentageMove = timeTaken / timeToTake;
     if (percentageMove > 1)
     {
@@ -90,7 +92,7 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
     float2 newCamPos = Short2ToFloat2(GetPosition());
     newCamPos = LerpFloat2(oldCamPos, newCamPos, percentageMove);
     float2 newCamTrgt = newCamPos;
-    switch (direction)
+    switch (mCurrentDirection)
     {
     case NORTH_DIR:
         newCamTrgt.x--;
@@ -109,7 +111,7 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
         break;
     }
 
-    if (direction != NO_DIR) //after the player has selected to move
+    if (mCurrentDirection != NO_DIR) //after the player has selected to move
     {
         camera.Relocate(Float2ToVec3(newCamPos), Float2ToVec3(newCamTrgt));
     }
@@ -119,9 +121,9 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
 
 bool Snake_t::UpdateDesiredPos(short2& desiredNewPos)
 {
-    if (direction != NO_DIR)
+    if (mCurrentDirection != NO_DIR)
     {
-        switch (direction)
+        switch (mCurrentDirection)
         {
         case NORTH_DIR:
             desiredNewPos.x--;
@@ -156,9 +158,20 @@ bool& Snake_t::HasLife()
     return snakeAlive;
 }
 
-DirectionValue& Snake_t::GetDirection()
+void Snake_t::SetDirection(DirectionValue dir)
 {
-    return direction;
+    mPreviousDirection = mCurrentDirection;
+    mCurrentDirection = dir;
+}
+
+DirectionValue Snake_t::GetDirection()
+{
+    return mCurrentDirection;
+}
+
+DirectionValue Snake_t::GetPreviousDirection()
+{
+    return mPreviousDirection;
 }
 
 const int Snake_t::GetScore() const

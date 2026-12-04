@@ -18,7 +18,9 @@ public:
 	void MoveCamera(Camera_t& camera, const float timeTaken, const float timeToTake);
 	bool UpdateDesiredPos(short2&);
 	bool& HasLife();
-	DirectionValue& GetDirection();
+	void SetDirection(DirectionValue dir);
+	DirectionValue GetDirection();
+	DirectionValue GetPreviousDirection();
 	const int GetScore() const;
 
 	Snake_t& operator++();
@@ -31,7 +33,8 @@ private:
 	Segment_t* mpHead = nullptr;
 
 	bool snakeAlive = true;
-	DirectionValue direction = NO_DIR;
+	DirectionValue mCurrentDirection = NO_DIR;
+	DirectionValue mPreviousDirection = NO_DIR;
 	int score = 0;
 };
 

@@ -276,28 +276,28 @@ void Game::TakeInputKey()
 		case INPUT_a:
 			if (mPlayer.GetDirection() != EAST_DIR)
 			{
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 			}
 			break;
 		case INPUT_D:
 		case INPUT_d:
 			if (mPlayer.GetDirection() != WEST_DIR)
 			{
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection(EAST_DIR);
 			}
 			break;
 		case INPUT_S:
 		case INPUT_s:
 			if (mPlayer.GetDirection() != NORTH_DIR)
 			{
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 			}
 			break;
 		case INPUT_W:
 		case INPUT_w:
 			if (mPlayer.GetDirection() != SOUTH_DIR)
 			{
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 			}
 			break;
 		}
@@ -311,11 +311,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection(EAST_DIR);
 				break;
 			}
 			break;
@@ -324,11 +324,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 				break;
 			}
 			break;
@@ -337,11 +337,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 				break;
 			}
 			break;
@@ -350,11 +350,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection(EAST_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 				break;
 			}
 			break;
