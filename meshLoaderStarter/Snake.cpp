@@ -133,10 +133,13 @@ void Snake_t::MoveCamera(Camera_t& camera, const float timeTaken, const float ti
         break;
     }
 
-    if (!turnedHead)
+    if (needTurnHead)
     {
         newCamTrgt = LerpFloat2(oldCamTrgt, newCamTrgt, percentageMove);
-        turnedHead = true;
+    }
+    if (percentageMove == 1)
+    {
+        needTurnHead = false;
     }
 
 
@@ -191,6 +194,7 @@ void Snake_t::SetDirection(DirectionValue dir)
 {
     mPreviousDirection = mCurrentDirection;
     mCurrentDirection = dir;
+    needTurnHead = true;
 }
 
 DirectionValue Snake_t::GetDirection()
