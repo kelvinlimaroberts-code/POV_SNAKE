@@ -153,7 +153,7 @@ void Game::Update(float dTime)
 			{
 				if (mPlayer.UpdateDesiredPos(nextPos))
 				{
-					mPlayer.MoveSnake(nextPos, map);
+					mPlayer.MoveSnake(nextPos, mMap);
 				}
 			}
 			FactorCollisions(nextPos);
@@ -252,28 +252,28 @@ void Game::TakeInputKey()
 		case INPUT_a:
 			if (mPlayer.GetDirection() != EAST_DIR)
 			{
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 			}
 			break;
 		case INPUT_D:
 		case INPUT_d:
 			if (mPlayer.GetDirection() != WEST_DIR)
 			{
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection(EAST_DIR);
 			}
 			break;
 		case INPUT_S:
 		case INPUT_s:
 			if (mPlayer.GetDirection() != NORTH_DIR)
 			{
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 			}
 			break;
 		case INPUT_W:
 		case INPUT_w:
 			if (mPlayer.GetDirection() != SOUTH_DIR)
 			{
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 			}
 			break;
 		}
@@ -287,11 +287,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection(EAST_DIR);
 				break;
 			}
 			break;
@@ -300,11 +300,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 				break;
 			}
 			break;
@@ -313,11 +313,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = NORTH_DIR;
+				mPlayer.SetDirection(NORTH_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = SOUTH_DIR;
+				mPlayer.SetDirection(SOUTH_DIR);
 				break;
 			}
 			break;
@@ -326,11 +326,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.GetDirection() = EAST_DIR;
+				mPlayer.SetDirection( EAST_DIR);
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.GetDirection() = WEST_DIR;
+				mPlayer.SetDirection(WEST_DIR);
 				break;
 			}
 			break;
@@ -372,13 +372,13 @@ void Game::FactorCollisions(short2 nextPos)
 {
 	//now check collisions between things
 		//check wall collision
-	switch (map.GetIdentityOfItem(nextPos))
+	switch (mMap.GetIdentityOfItem(nextPos))
 	{
 	case WALL:
 		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
-		map.AppleEaten() = true;
+		mMap.AppleEaten() = true;
 		RegenerateApple();
 		AudioManager_t::Instance().PlaySFX(SFX::CRUNCH);
 		++mPlayer;
@@ -400,16 +400,16 @@ void Game::GenerateRandomPos(short2& pos)
 
 void Game::RegenerateApple()
 {
-	if (map.AppleEaten())
+	if (mMap.AppleEaten())
 	{
 		short2 prevPos = applePos;
 		do
 		{
 			GenerateRandomPos(applePos);
 			// make sure that the desired new position for the apple is in an empty spot
-		} while (map.GetIdentityOfItem(applePos) != GridItem::EMPTY);  
-		map.UnidentifyItem(prevPos);
-		map.IdentifyAsItem(APPLE, applePos);
+		} while (mMap.GetIdentityOfItem(applePos) != GridItem::EMPTY);
+		mMap.UnidentifyItem(prevPos);
+		mMap.IdentifyAsItem(APPLE, applePos);
 
 		if (mGameObjects.size() > 0) //check if there is a possible game object to move?
 		{
@@ -418,7 +418,7 @@ void Game::RegenerateApple()
 				mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
 			}
 		}
-		map.AppleEaten() = false;
+		mMap.AppleEaten() = false;
 	}
 }
 

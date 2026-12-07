@@ -75,7 +75,7 @@ private:
 	//apple
 	short2 applePos = { 1,1 };
 	//game management
-	const float delay = 0.10f;
+	const float delay = 0.15f;     //i want 0.15f
 	float elapsedSecs = 0.0f;
 
 
