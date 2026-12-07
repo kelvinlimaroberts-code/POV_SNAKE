@@ -1,15 +1,10 @@
 #ifndef GAME_H
 #define GAME_H
 #pragma once
-#define _USE_MATH_DEFINES
 //https://github.com/microsoft/DirectXTK/wiki/Adding-audio-to-your-project
 //https://github.com/microsoft/DirectXTK/wiki/Creating-and-playing-sounds
 #include <cstdlib>      //for random
 #include <ctime>        //for seed
-#include <math.h>		//for pi
-#include <cmath>		//for pi
-
-#include <Audio.h> //for audio
 
 #include <future>
 #include "SpriteBatch.h"
@@ -83,13 +78,7 @@ private:
 	const float delay = 0.10f;
 	float elapsedSecs = 0.0f;
 
-	//sounds
-	std::unique_ptr<DirectX::AudioEngine> m_audEngine;
-	std::unique_ptr<DirectX::SoundEffect> m_backingTrack;
-	std::unique_ptr<DirectX::SoundEffectInstance> m_backingLoop;
-	std::unique_ptr<DirectX::SoundEffect> m_crunch;
-	std::unique_ptr<DirectX::SoundEffect> m_win;
-	std::unique_ptr<DirectX::SoundEffect> m_lose;
+
 
 
 	//load all models

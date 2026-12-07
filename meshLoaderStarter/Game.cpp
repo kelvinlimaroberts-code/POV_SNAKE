@@ -7,6 +7,7 @@
 #include "D3D.h"
 #include "Game.h"
 #include "GeometryBuilder.h"
+#include "AudioManager_t.h"
 
 
 
@@ -15,11 +16,12 @@ using namespace std;
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-/*quick way to configure a model
-* m - IN/OUT model
+/*quick way to configure a gameObject
+* gameObj - IN/OUT gameObject
 * source - IN mesh to use
 * scale/pos/rot - IN
 */
+
 void Setup(GameObject_t& gameObj, Mesh_t& source, const Vector3& scale, const Vector3& pos, const Vector3& rot)
 {
 	gameObj.Initialise(source);
@@ -120,38 +122,12 @@ void Game::Initialise()
 	mpFont = new SpriteFont(&d3d.GetDevice(), L"../bin/data/fonts/algerian.spritefont");
 	assert(mpFont);
 
-
+	AudioManager_t::Instance().PlayMusic();
 	LoadGameObjects();
-
-	//load sounds manager
-	AUDIO_ENGINE_FLAGS eflags = AudioEngine_Default;
-#ifdef _DEBUG
-	eflags |= AudioEngine_Debug;
-#endif
-	m_audEngine = std::make_unique<AudioEngine>(eflags);
-
-	//load music
-	m_backingTrack = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/goofy ahh beat.wav");
-	m_backingLoop = m_backingTrack->CreateInstance();
-	m_backingLoop->Play(true);
-	m_crunch = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/CRUNCH.wav");
-	m_win = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/win.wav");
-	m_lose = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/death.wav");
 }
 
 void Game::Release()
 {
-	//tidy audio
-	if (m_audEngine)
-	{
-		m_audEngine->Suspend();
-	}
-	m_backingLoop.reset();
-	m_backingTrack.reset();
-	m_crunch.reset();
-	m_win.reset();
-	m_lose.reset();
-
 	//tidy up rest
 	delete mpFontBatch;
 	mpFontBatch = nullptr;
@@ -177,7 +153,7 @@ void Game::Update(float dTime)
 			{
 				if (mPlayer.UpdateDesiredPos(nextPos))
 				{
-					mPlayer.MoveSnake(nextPos, mMap);
+					mPlayer.MoveSnake(nextPos, map);
 				}
 			}
 			FactorCollisions(nextPos);
@@ -188,7 +164,7 @@ void Game::Update(float dTime)
 	{
 		if (!mGameOverDisplayed)
 		{
-			//if the game over message hasn't already been displayed yet, then show it
+			//if the game over message hasn'talready been displayed yet, then show it
 			//otherwise don't, because it only needs to be calculated/displayed once
 			OutputQuitMessage();
 		}
@@ -276,28 +252,28 @@ void Game::TakeInputKey()
 		case INPUT_a:
 			if (mPlayer.GetDirection() != EAST_DIR)
 			{
-				mPlayer.SetDirection(WEST_DIR);
+				mPlayer.GetDirection() = WEST_DIR;
 			}
 			break;
 		case INPUT_D:
 		case INPUT_d:
 			if (mPlayer.GetDirection() != WEST_DIR)
 			{
-				mPlayer.SetDirection(EAST_DIR);
+				mPlayer.GetDirection() = EAST_DIR;
 			}
 			break;
 		case INPUT_S:
 		case INPUT_s:
 			if (mPlayer.GetDirection() != NORTH_DIR)
 			{
-				mPlayer.SetDirection(SOUTH_DIR);
+				mPlayer.GetDirection() = SOUTH_DIR;
 			}
 			break;
 		case INPUT_W:
 		case INPUT_w:
 			if (mPlayer.GetDirection() != SOUTH_DIR)
 			{
-				mPlayer.SetDirection(NORTH_DIR);
+				mPlayer.GetDirection() = NORTH_DIR;
 			}
 			break;
 		}
@@ -311,11 +287,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.SetDirection(WEST_DIR);
+				mPlayer.GetDirection() = WEST_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.SetDirection(EAST_DIR);
+				mPlayer.GetDirection() = EAST_DIR;
 				break;
 			}
 			break;
@@ -324,11 +300,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.SetDirection(SOUTH_DIR);
+				mPlayer.GetDirection() = SOUTH_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.SetDirection(NORTH_DIR);
+				mPlayer.GetDirection() = NORTH_DIR;
 				break;
 			}
 			break;
@@ -337,11 +313,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.SetDirection(NORTH_DIR);
+				mPlayer.GetDirection() = NORTH_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.SetDirection(SOUTH_DIR);
+				mPlayer.GetDirection() = SOUTH_DIR;
 				break;
 			}
 			break;
@@ -350,11 +326,11 @@ void Game::TakeInputKey()
 			{
 			case INPUT_A:
 			case INPUT_a:
-				mPlayer.SetDirection(EAST_DIR);
+				mPlayer.GetDirection() = EAST_DIR;
 				break;
 			case INPUT_D:
 			case INPUT_d:
-				mPlayer.SetDirection(WEST_DIR);
+				mPlayer.GetDirection() = WEST_DIR;
 				break;
 			}
 			break;
@@ -365,15 +341,15 @@ void Game::TakeInputKey()
 
 void Game::OutputQuitMessage()
 {
-	m_backingLoop->Pause();
+	AudioManager_t::Instance().PlayMusic(false);
 	if (mPlayer.GetScore() >= gGridSize * gGridSize)
 	{
-		m_win->Play();
+		AudioManager_t::Instance().PlaySFX(SFX::WIN);
 		//display you win yippee
 	}
 	else
 	{
-		m_lose->Play();
+		AudioManager_t::Instance().PlaySFX(SFX::LOSE);
 		//rip bozo
 		//std::cout << "game over. score = " << player.GetScore();
 	}
@@ -396,15 +372,15 @@ void Game::FactorCollisions(short2 nextPos)
 {
 	//now check collisions between things
 		//check wall collision
-	switch (mMap.GetIdentityOfItem(nextPos))
+	switch (map.GetIdentityOfItem(nextPos))
 	{
 	case WALL:
 		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
-		mMap.AppleEaten() = true;
-		m_crunch->Play();
+		map.AppleEaten() = true;
 		RegenerateApple();
+		AudioManager_t::Instance().PlaySFX(SFX::CRUNCH);
 		++mPlayer;
 		break;
 	case SNAKE_BODY:
@@ -424,16 +400,16 @@ void Game::GenerateRandomPos(short2& pos)
 
 void Game::RegenerateApple()
 {
-	if (mMap.AppleEaten())
+	if (map.AppleEaten())
 	{
 		short2 prevPos = applePos;
 		do
 		{
 			GenerateRandomPos(applePos);
 			// make sure that the desired new position for the apple is in an empty spot
-		} while (mMap.GetIdentityOfItem(applePos) != GridItem::EMPTY);  
-		mMap.UnidentifyItem(prevPos);
-		mMap.IdentifyAsItem(APPLE, applePos);
+		} while (map.GetIdentityOfItem(applePos) != GridItem::EMPTY);  
+		map.UnidentifyItem(prevPos);
+		map.IdentifyAsItem(APPLE, applePos);
 
 		if (mGameObjects.size() > 0) //check if there is a possible game object to move?
 		{
@@ -442,7 +418,7 @@ void Game::RegenerateApple()
 				mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
 			}
 		}
-		mMap.AppleEaten() = false;
+		map.AppleEaten() = false;
 	}
 }
 
