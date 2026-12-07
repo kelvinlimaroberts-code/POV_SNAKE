@@ -80,7 +80,7 @@ private:
 	//apple
 	short2 applePos = { 1,1 };
 	//game management
-	const float delay = 0.25f;
+	const float delay = 0.10f;
 	float elapsedSecs = 0.0f;
 
 	//sounds
