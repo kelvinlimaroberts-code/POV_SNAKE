@@ -4,12 +4,6 @@
 #include <math.h>		//for pi
 #include <cmath>		//for pi
 
-AudioManager_t::~AudioManager_t()
-{
-	Release();
-	delete &Instance();
-	//&Instance() = nullptr;
-}
 
 
 
