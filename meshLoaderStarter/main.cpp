@@ -1,7 +1,7 @@
 #include "WindowUtils.h"
 #include "D3D.h"
 #include "Game.h"
-#include "AudioManager_t.h"
+//#include "AudioManager_t.h"
 
 using namespace std;
 using namespace DirectX;
@@ -39,10 +39,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance,
 	WinUtil::Get().SetD3D(d3d);
 	d3d.GetCache().SetAssetPath("data/");
 
-	//set up audio
-	AudioManager_t audioManager;
-	audioManager.Initialise();
-
+	
 	//setup the game
 	Game game;
 	game.Initialise();

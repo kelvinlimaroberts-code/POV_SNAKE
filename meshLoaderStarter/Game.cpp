@@ -16,11 +16,12 @@ using namespace std;
 using namespace DirectX;
 using namespace DirectX::SimpleMath;
 
-/*quick way to configure a model
-* m - IN/OUT model
+/*quick way to configure a gameObject
+* gameObj - IN/OUT gameObject
 * source - IN mesh to use
 * scale/pos/rot - IN
 */
+
 void Setup(GameObject_t& gameObj, Mesh_t& source, const Vector3& scale, const Vector3& pos, const Vector3& rot)
 {
 	gameObj.Initialise(source);
@@ -121,7 +122,7 @@ void Game::Initialise()
 	mpFont = new SpriteFont(&d3d.GetDevice(), L"../bin/data/fonts/algerian.spritefont");
 	assert(mpFont);
 
-	AudioManager_t::Get().PlayMusic();
+	AudioManager_t::Instance().PlayMusic();
 	LoadGameObjects();
 }
 
@@ -340,15 +341,15 @@ void Game::TakeInputKey()
 
 void Game::OutputQuitMessage()
 {
-	AudioManager_t::Get().PlayMusic(false);
+	AudioManager_t::Instance().PlayMusic(false);
 	if (mPlayer.GetScore() >= gGridSize * gGridSize)
 	{
-		AudioManager_t::Get().PlaySFX(SFX::WIN);
+		AudioManager_t::Instance().PlaySFX(SFX::WIN);
 		//display you win yippee
 	}
 	else
 	{
-		AudioManager_t::Get().PlaySFX(SFX::LOSE);
+		AudioManager_t::Instance().PlaySFX(SFX::LOSE);
 		//rip bozo
 		//std::cout << "game over. score = " << player.GetScore();
 	}
@@ -379,7 +380,7 @@ void Game::FactorCollisions(short2 nextPos)
 	case APPLE:
 		map.AppleEaten() = true;
 		RegenerateApple();
-		AudioManager_t::Get().PlaySFX(SFX::CRUNCH);
+		AudioManager_t::Instance().PlaySFX(SFX::CRUNCH);
 		++mPlayer;
 		break;
 	case SNAKE_BODY:

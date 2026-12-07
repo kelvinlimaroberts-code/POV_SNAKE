@@ -97,6 +97,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AudioEngine.cpp" />
+    <ClCompile Include="AudioManager_t.cpp" />
     <ClCompile Include="Camera_t.cpp" />
     <ClCompile Include="D3D.cpp" />
     <ClCompile Include="D3DUtil.cpp" />
@@ -125,6 +126,7 @@
     <ClCompile Include="WindowUtils.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AudioManager_t.h" />
     <ClInclude Include="Camera_t.h" />
     <ClInclude Include="Contants.h" />
     <ClInclude Include="D3D.h" />

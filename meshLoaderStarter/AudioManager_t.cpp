@@ -1,21 +1,33 @@
+
 #include "AudioManager_t.h"
+
+#include <math.h>		//for pi
+#include <cmath>		//for pi
+
+AudioManager_t::~AudioManager_t()
+{
+	Release();
+	delete &Instance();
+	//&Instance() = nullptr;
+}
+
 
 
 void AudioManager_t::Initialise()
 {
 	//load sounds manager
-	AUDIO_ENGINE_FLAGS eflags = AudioEngine_Default;
+	DirectX::AUDIO_ENGINE_FLAGS eflags = DirectX::AudioEngine_Default;
 #ifdef _DEBUG
-	eflags |= AudioEngine_Debug;
+	eflags |= DirectX::AudioEngine_Debug;
 #endif
-	m_audEngine = std::make_unique<AudioEngine>(eflags);
+	m_audEngine = std::make_unique<DirectX::AudioEngine>(eflags);
 
 	//load music
-	m_backingTrack = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/goofy ahh beat.wav");
+	m_backingTrack = std::make_unique<DirectX::SoundEffect>(m_audEngine.get(), L"data/Sounds/goofy ahh beat.wav");
 	m_backingLoop = m_backingTrack->CreateInstance();
-	m_crunch = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/CRUNCH.wav");
-	m_win = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/win.wav");
-	m_lose = std::make_unique<SoundEffect>(m_audEngine.get(), L"data/Sounds/death.wav");
+	m_crunch = std::make_unique<DirectX::SoundEffect>(m_audEngine.get(), L"data/Sounds/CRUNCH.wav");
+	m_win = std::make_unique<DirectX::SoundEffect>(m_audEngine.get(), L"data/Sounds/win.wav");
+	m_lose = std::make_unique<DirectX::SoundEffect>(m_audEngine.get(), L"data/Sounds/death.wav");
 }
 
 void AudioManager_t::Release()
@@ -35,7 +47,7 @@ void AudioManager_t::Release()
 
 
 
-void AudioManager_t::PlayMusic(bool shouldPlay = true);
+void AudioManager_t::PlayMusic(bool shouldPlay)
 {
 	if (shouldPlay)
 	{
