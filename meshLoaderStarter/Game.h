@@ -89,7 +89,7 @@ private:
 
 	
 	
-	//returns true if a key was pressed
+	//returns true if wasd was pressed
 	bool TakeInputKey();	
 	//other useful funcs
 	void OutputQuitMessage();

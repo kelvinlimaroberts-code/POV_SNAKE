@@ -167,8 +167,7 @@ void Game::Update(float dTime)
 			//otherwise don't, because it only needs to be calculated/displayed once
 			OutputQuitMessage();
 		}
-		TakeInputKey();
-		if (elapsedSecs > respawnDelay && mPlayer.GetDirection()!= DirectionValue::NO_DIR)		
+		if (elapsedSecs > respawnDelay && TakeInputKey())
 		{
 			//reset game if any key pressed after the respawn timer
 			Reset();
@@ -254,14 +253,14 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 
 bool Game::TakeInputKey()
 {
-	//return true if key pressed
+	//return true if wasd pressed
 
 	//if (the player hasnt selected a direction yet on the start of the game)
 	//	then keep inputs as original NWSE to WASD
 	//else // we must be in POV Mode
 	//	W and S dont matter
 	//	A and D change their outcome based on the current direction
-
+	bool wasdPressed = true;
 	if (mPlayer.GetDirection() == NO_DIR || mCamera.isInDebug())
 	{
 		switch ((InputValue)lastKeyPress)
@@ -294,6 +293,8 @@ bool Game::TakeInputKey()
 				mPlayer.SetDirection(NORTH_DIR);
 			}
 			break;
+		default:
+			wasdPressed = false;
 		}
 	}
 	else
@@ -311,6 +312,8 @@ bool Game::TakeInputKey()
 			case INPUT_d:
 				mPlayer.SetDirection(EAST_DIR);
 				break;
+			default:
+				wasdPressed = false;
 			}
 			break;
 		case WEST_DIR:
@@ -324,6 +327,8 @@ bool Game::TakeInputKey()
 			case INPUT_d:
 				mPlayer.SetDirection(NORTH_DIR);
 				break;
+			default:
+				wasdPressed = false;
 			}
 			break;
 		case EAST_DIR:
@@ -337,6 +342,8 @@ bool Game::TakeInputKey()
 			case INPUT_d:
 				mPlayer.SetDirection(SOUTH_DIR);
 				break;
+			default:
+				wasdPressed = false;
 			}
 			break;
 		case SOUTH_DIR:
@@ -350,15 +357,16 @@ bool Game::TakeInputKey()
 			case INPUT_d:
 				mPlayer.SetDirection(WEST_DIR);
 				break;
+			default:
+				wasdPressed = false;
 			}
 			break;
 		}
 	}
-	bool keyPressed = false;
-	if (lastKeyPress != ' ')
-		keyPressed = true;
+	if (lastKeyPress == ' ')
+		wasdPressed = false;
 	lastKeyPress = ' ';
-	return keyPressed;
+	return wasdPressed;
 }
 
 void Game::OutputQuitMessage()
