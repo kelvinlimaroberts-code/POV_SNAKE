@@ -57,7 +57,6 @@ public:
 	enum GameObjectID { FLOOR, ORANGE, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
 
 private:
-
 	//spin some gameObjects around
 	float mAngle = 0;
 	//printing text
@@ -77,7 +76,7 @@ private:
 	//game management
 	const float delay = 0.15f;     //i want 0.15f
 	float elapsedSecs = 0.0f;
-
+	const float respawnDelay = 8;
 
 
 
@@ -85,16 +84,19 @@ private:
 	void LoadGameObjects();
 	//separate out in-game rendering
 	void RenderGame(float dTime);
+	//restart game
+	void Reset();
 
-	//member function from 
-
-	void TakeInputKey();		
+	
+	
+	//returns true if a key was pressed
+	bool TakeInputKey();	
+	//other useful funcs
 	void OutputQuitMessage();
 	bool GameIsRunning();
 	void FactorCollisions(short2 nextPos);
 	void GenerateRandomPos(short2&);
 	void RegenerateApple();
-
 	
 };
 

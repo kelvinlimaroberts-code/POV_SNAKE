@@ -15,6 +15,17 @@ Map_t::Map_t()
     }
 }
 
+void Map_t::ClearMap()
+{
+    for (short x = 0;  x < gGridSize;  x++)
+    {
+        for (short y = 0; y < gGridSize; y++)
+        {
+            UnidentifyItem({ x,y });
+        }
+    }
+}
+
 GridItem Map_t::GetIdentityOfItem(short2 pos)
 {
     return mapGrid[pos.x][pos.y].GetID();
@@ -34,12 +45,6 @@ void Map_t::UnidentifyItem(short2 pos)
     {
         mapGrid[pos.x][pos.y].SetID(EMPTY);
     }
-}
-
-
-bool& Map_t::AppleEaten()
-{
-    return appleEaten;
 }
 
 char Map_t::GetDisplayValueAt(short2 pos)

@@ -1,6 +1,7 @@
 #pragma once
 #define _USE_MATH_DEFINES
 // I was asked to look at this website for a blog https://gameprogrammingpatterns.com/singleton.html
+// for audio https://github.com/microsoft/DirectXTK/wiki/Creating-and-playing-sounds
 #include <Audio.h>		//for audio
 
 
@@ -23,7 +24,6 @@ public:
 
 	void PlayMusic(bool shouldPlay = true);
 	void PlaySFX(SFX sound);
-
 private:
 	//singleton
 	//static AudioManager_t* instance;

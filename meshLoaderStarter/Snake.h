@@ -12,6 +12,7 @@ class Snake_t
 public:
 	Snake_t();
 	~Snake_t();
+	void ResetSnake();
 	short2 GetPosition();
 	short2 GetPreviousPosition();
 	void MoveSnake(const short2& pos, Map_t& m);
@@ -31,8 +32,10 @@ private:
 	void IncrementScore();
 	Segment_t* GetTail();
 	Segment_t* mpHead = nullptr;
+	void DestroyTail();
 
-	bool snakeAlive = true;
+
+	bool alive = true;
 	DirectionValue mCurrentDirection = NO_DIR;
 	DirectionValue mPreviousDirection = NO_DIR;
 	bool needTurnHead = false;

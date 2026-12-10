@@ -14,12 +14,32 @@ Snake_t::Snake_t()
 
 Snake_t::~Snake_t()
 {
+    DestroyTail();
+	delete mpHead;      //delete head
+	mpHead = nullptr;
+}
+
+void Snake_t::ResetSnake()
+{
+    mpHead->SetPos({ gGridSize / 2, gGridSize / 2 });
+    BodyParts[0]->SetPosition(Short2ToVec3(mpHead->GetPos()));
+    for (size_t i = 1; i <= score; i++)
+    {
+        //world update body parts as a random place below the world
+        BodyParts[i]->SetPosition(DirectX::SimpleMath::Vector3(-4,-4,-4)); 
+    }
+    DestroyTail();
+    score = 0;
+    SetDirection(DirectionValue::NO_DIR);
+    alive = true;
+}
+
+void Snake_t::DestroyTail()
+{
     while (GetTail()->pPrevSegment != nullptr) //check if the segment is the head
     {
         --*this;   //delete everything in linked list
     }
-	delete mpHead;      //delete head
-	mpHead = nullptr;
 }
 
 short2 Snake_t::GetPosition()
@@ -64,10 +84,10 @@ void Snake_t::MoveSnake(const short2& pos, Map_t& m)
     int bodyIndex = 0;                                  //index for navigating body game objects
     while (segmentIndex->pNextSegment != nullptr)       //for the rest of the segments
     {
-        //update the position of the next one with the previous position of the current selected
+        //update the position of the next one with the previous position of the current selected (map register)
         segmentIndex->pNextSegment->SetPos(segmentIndex->GetPrevPos());
 
-        //update world position of the next one, with the previous position of the one selected
+        //update world position of the next one, with the previous position of the one selected (world register)
         BodyParts[bodyIndex + 1]->SetPosition(Short2ToVec3(segmentIndex->GetPrevPos()));
 
         segmentIndex = segmentIndex->pNextSegment;      //update the index to be pointing at the next element
@@ -187,7 +207,7 @@ bool Snake_t::UpdateDesiredPos(short2& desiredNewPos)
 
 bool& Snake_t::HasLife()
 {
-    return snakeAlive;
+    return alive;
 }
 
 void Snake_t::SetDirection(DirectionValue dir)

@@ -139,11 +139,10 @@ void Game::Release()
 
 void Game::Update(float dTime)
 {
+	elapsedSecs += dTime;
 	if (GameIsRunning())
 	{
-		elapsedSecs += dTime;
 		mPlayer.MoveCamera(mCamera, elapsedSecs, delay);
-
 		//continue to update after the delay timer is up
 		if ( elapsedSecs > delay)
 		{
@@ -164,9 +163,16 @@ void Game::Update(float dTime)
 	{
 		if (!mGameOverDisplayed)
 		{
-			//if the game over message hasn'talready been displayed yet, then show it
+			//if the game over message hasn't already been displayed yet, then show it
 			//otherwise don't, because it only needs to be calculated/displayed once
 			OutputQuitMessage();
+		}
+		TakeInputKey();
+		if (elapsedSecs > respawnDelay && mPlayer.GetDirection()!= DirectionValue::NO_DIR)		
+		{
+			//reset game if any key pressed after the respawn timer
+			Reset();
+			elapsedSecs = 0.f;
 		}
 	}
 	
@@ -194,7 +200,7 @@ void Game::RenderGame(float dTime)
 
 	//debugging check
 	//only render the head if in debug mode, otherwise it gets in the way
-	mGameObjects[SEGMENT].SetActive(mCamera.isInDebug() || mPlayer.GetDirection()==NO_DIR);
+	mGameObjects[SEGMENT].SetActive((mCamera.isInDebug() || mPlayer.GetDirection()==NO_DIR) && GameIsRunning());
 
 	//render all Active Game Objects
 	for (size_t i = 0; i < mGameObjects.size(); i++)
@@ -204,8 +210,17 @@ void Game::RenderGame(float dTime)
 			d3d.GetFX().Render(mGameObjects[i]);
 		}
 	}
-
 	d3d.EndRender();
+}
+
+void Game::Reset()
+{
+	mGameOverDisplayed = false;
+	mPlayer.ResetSnake();
+	mMap.ClearMap();
+	RegenerateApple();
+	AudioManager_t::Instance().PlayMusic();
+	mCamera.SetDebugMode(false);
 }
 
 //push the camera around and check for exit
@@ -236,8 +251,11 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 }
 
 
-void Game::TakeInputKey()
+
+bool Game::TakeInputKey()
 {
+	//return true if key pressed
+
 	//if (the player hasnt selected a direction yet on the start of the game)
 	//	then keep inputs as original NWSE to WASD
 	//else // we must be in POV Mode
@@ -336,7 +354,11 @@ void Game::TakeInputKey()
 			break;
 		}
 	}
+	bool keyPressed = false;
+	if (lastKeyPress != ' ')
+		keyPressed = true;
 	lastKeyPress = ' ';
+	return keyPressed;
 }
 
 void Game::OutputQuitMessage()
@@ -353,6 +375,7 @@ void Game::OutputQuitMessage()
 		//rip bozo
 		//std::cout << "game over. score = " << player.GetScore();
 	}
+
 	if (!mCamera.isInDebug()) //set to debug mode so we can see the birdseye view
 	{
 		mCamera.SetDebugMode(true);
@@ -378,7 +401,6 @@ void Game::FactorCollisions(short2 nextPos)
 		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
-		mMap.AppleEaten() = true;
 		RegenerateApple();
 		AudioManager_t::Instance().PlaySFX(SFX::CRUNCH);
 		++mPlayer;
@@ -400,25 +422,21 @@ void Game::GenerateRandomPos(short2& pos)
 
 void Game::RegenerateApple()
 {
-	if (mMap.AppleEaten())
+	short2 prevPos = applePos;
+	do
 	{
-		short2 prevPos = applePos;
-		do
-		{
-			GenerateRandomPos(applePos);
-			// make sure that the desired new position for the apple is in an empty spot
-		} while (mMap.GetIdentityOfItem(applePos) != GridItem::EMPTY);
-		mMap.UnidentifyItem(prevPos);
-		mMap.IdentifyAsItem(APPLE, applePos);
+		GenerateRandomPos(applePos);
+		// make sure that the desired new position for the apple is in an empty spot
+	} while (mMap.GetIdentityOfItem(applePos) != GridItem::EMPTY);
+	mMap.UnidentifyItem(prevPos);
+	mMap.IdentifyAsItem(APPLE, applePos);
 
-		if (mGameObjects.size() > 0) //check if there is a possible game object to move?
+	if (mGameObjects.size() > 0) //check if there is a possible game object to move?
+	{
+		if (mGameObjects[GameObjectID::ORANGE].GetIsActive()) //move the game object if it is active
 		{
-			if (mGameObjects[GameObjectID::ORANGE].GetIsActive()) //move the game object if it is active
-			{
-				mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
-			}
+			mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
 		}
-		mMap.AppleEaten() = false;
 	}
 }
 
