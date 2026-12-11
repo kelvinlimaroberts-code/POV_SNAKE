@@ -167,8 +167,9 @@ void Game::Update(float dTime)
 			//if the game over message hasn't already been displayed yet, then show it
 			//otherwise don't, because it only needs to be calculated/displayed once
 			OutputQuitMessage();
+			TakeInputKey();
 		}
-		if (elapsedSecs > respawnDelay)
+		if (elapsedSecs > respawnDelay && TakeInputKey())
 		{
 			//reset game if any key pressed after the respawn timer
 			Reset();
@@ -213,18 +214,20 @@ void Game::RenderGame(float dTime)
 	}
 
 	//ui logic
-	if (mPlayer.GetDirection() == NO_DIR) //display start message
+	if (!GameIsRunning())				
 	{
-		UI_t::Instance().WriteStartMessage();
+		UI_t::Instance().WriteGameOverMessage();		//display end message
 	}
-	if (!GameIsRunning())				//display end message
+	if (mPlayer.GetDirection() == NO_DIR || (mGameOverDisplayed && elapsedSecs > respawnDelay)) 
 	{
-		UI_t::Instance().WriteGameOverMessage();
+		UI_t::Instance().WriteStartMessage();			//display start message
 	}
-	if (GameIsRunning() && mPlayer.GetDirection()!= NO_DIR)	//display score
+	else
 	{
-		UI_t::Instance().WriteScore(mPlayer.GetScore());
+		UI_t::Instance().WriteScore(mPlayer.GetScore());	//display score
 	}
+
+	
 
 	UI_t::Instance().EndRender(); //end UI rendering
 	d3d.EndRender(); //end all d3d rendering

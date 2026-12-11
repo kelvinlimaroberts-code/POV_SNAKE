@@ -3,7 +3,6 @@
 #include "D3D.h"
 
 
-
 void UI_t::BeginRender()
 {
 	mpSpriteBatch->Begin();
@@ -14,7 +13,7 @@ void UI_t::EndRender()
 	mpSpriteBatch->End();
 }
 
-void UI_t::Write(AvailableFont font, char* msg, DirectX::SimpleMath::Vector2 pos, DirectX::XMVECTOR colour)
+void UI_t::Write(AvailableFont font, const char* msg, DirectX::SimpleMath::Vector2 pos, DirectX::XMVECTOR colour)
 {
 	DirectX::SpriteFont* inUseFont;
 	switch (font)
@@ -50,15 +49,13 @@ void UI_t::WriteGameOverMessage()
 
 void UI_t::WriteScore(int score)
 {
-	//char scoreAsChar = (char)score;
-	//DirectX::SimpleMath::Vector2 pos = { 0, 0 };
-	//Write(COMIC_SANS, &scoreAsChar, pos);
+	appleImage.Draw(*mpSpriteBatch);
+	DirectX::SimpleMath::Vector2 pos = { appleImage.GetScreenSize().x , appleImage.GetScreenSize().y / 2};
+	Write(COMIC_SANS, std::to_string(score).c_str(), pos);
 }
 
-UI_t::UI_t()
+UI_t::UI_t() : d3d(WinUtil::Get().GetD3D()), appleImage(d3d)
 {
-	MyD3D& d3d = WinUtil::Get().GetD3D();
-
 	//set up sprite batch
 	mpSpriteBatch = new DirectX::SpriteBatch(&d3d.GetDeviceCtx());
 	assert(mpSpriteBatch);
@@ -67,7 +64,8 @@ UI_t::UI_t()
 	assert(mpComicSans);
 	mpAlgerian = new DirectX::SpriteFont(&d3d.GetDevice(), L"../bin/data/algerian.spritefont");
 	assert(mpAlgerian);
-
+	//set up apple sprite
+	appleImage.SetTex(*d3d.GetCache().LoadTexture(&d3d.GetDevice(), "../bin/data/snakeStuff/Apple-Icon.dds", "Apple", false));
 }
 
 UI_t::~UI_t()
