@@ -15,14 +15,22 @@ public:
 		static UI_t instance;
 		return instance;
 	}
-	void Write(AvailableFont font = COMIC_SANS, char* msg = "hi", DirectX::SimpleMath::Vector2 pos = {0,0}, DirectX::XMVECTOR colour = Colours::White);
 	void BeginRender();
 	void EndRender();
+	void Write(AvailableFont font = COMIC_SANS, char* msg = "hi", DirectX::SimpleMath::Vector2 pos = {0,0}, DirectX::XMVECTOR colour = Colours::White);
+	void WriteStartMessage();
+	void WriteGameOverMessage();
+	void WriteScore(int score);
 private:
 	UI_t();
 	~UI_t();
+	DirectX::SimpleMath::Vector2 GetScreenSize();
 	//saved fonts for printing 
 	DirectX::SpriteFont* mpComicSans = nullptr, * mpAlgerian = nullptr;
 	DirectX::SpriteBatch* mpSpriteBatch = nullptr;
+
+	//saved messages
+	char* startMsg = "WASD to Start";
+	char* gameOverMsg = "Game Over";
 };
 

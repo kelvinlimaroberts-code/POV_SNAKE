@@ -2,6 +2,18 @@
 #include "WindowUtils.h"
 #include "D3D.h"
 
+
+
+void UI_t::BeginRender()
+{
+	mpSpriteBatch->Begin();
+}
+
+void UI_t::EndRender()
+{
+	mpSpriteBatch->End();
+}
+
 void UI_t::Write(AvailableFont font, char* msg, DirectX::SimpleMath::Vector2 pos, DirectX::XMVECTOR colour)
 {
 	DirectX::SpriteFont* inUseFont;
@@ -18,20 +30,30 @@ void UI_t::Write(AvailableFont font, char* msg, DirectX::SimpleMath::Vector2 pos
 		break;
 	}
 
-	RECT dim = inUseFont->MeasureDrawBounds(msg, pos);
+	RECT dim = inUseFont->MeasureDrawBounds(msg, DirectX::SimpleMath::Vector2(0,0));
 	inUseFont->DrawString(mpSpriteBatch, msg, pos, colour);
 }
 
-void UI_t::BeginRender()
+void UI_t::WriteStartMessage()
 {
-	mpSpriteBatch->Begin();
+	RECT dim = mpComicSans->MeasureDrawBounds(startMsg, DirectX::SimpleMath::Vector2(0, 0));
+	DirectX::SimpleMath::Vector2 pos = { (GetScreenSize().x - dim.right)/ 2, GetScreenSize().y - dim.bottom*4};
+	mpComicSans->DrawString(mpSpriteBatch, startMsg, pos);
 }
 
-void UI_t::EndRender()
+void UI_t::WriteGameOverMessage()
 {
-	mpSpriteBatch->End();
+	RECT dim = mpAlgerian->MeasureDrawBounds(gameOverMsg, DirectX::SimpleMath::Vector2(0, 0));
+	DirectX::SimpleMath::Vector2 pos = { (GetScreenSize().x - dim.right) / 2, dim.bottom * 2.f };
+	mpAlgerian->DrawString(mpSpriteBatch, gameOverMsg, pos);
 }
 
+void UI_t::WriteScore(int score)
+{
+	//char scoreAsChar = (char)score;
+	//DirectX::SimpleMath::Vector2 pos = { 0, 0 };
+	//Write(COMIC_SANS, &scoreAsChar, pos);
+}
 
 UI_t::UI_t()
 {
@@ -58,6 +80,12 @@ UI_t::~UI_t()
 	//clear sprite batch
 	delete mpSpriteBatch;
 	mpSpriteBatch = nullptr;
+}
+
+DirectX::SimpleMath::Vector2 UI_t::GetScreenSize()
+{
+	WinUtil& wu = WinUtil::Get();
+	return { (float)wu.GetClientWidth(), (float)wu.GetClientHeight()};
 }
 
 
