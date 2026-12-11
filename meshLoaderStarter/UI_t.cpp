@@ -22,6 +22,16 @@ void UI_t::Write(AvailableFont font, char* msg, DirectX::SimpleMath::Vector2 pos
 	inUseFont->DrawString(mpSpriteBatch, msg, pos, colour);
 }
 
+void UI_t::BeginRender()
+{
+	mpSpriteBatch->Begin();
+}
+
+void UI_t::EndRender()
+{
+	mpSpriteBatch->End();
+}
+
 
 UI_t::UI_t()
 {

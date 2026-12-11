@@ -8,6 +8,7 @@
 #include "Game.h"
 #include "GeometryBuilder.h"
 #include "AudioManager_t.h"
+#include "UI_t.h"
 
 
 
@@ -185,7 +186,8 @@ void Game::Render(float dTime)
 void Game::RenderGame(float dTime)
 {
 	MyD3D& d3d = WinUtil::Get().GetD3D();
-	d3d.BeginRender(Colours::Black);
+	d3d.BeginRender(Colours::Black); //start all d3d rendering
+	UI_t::Instance().BeginRender(); //start UI rendering
 
 	float alpha = 0.5f + sinf(mAngle * 2)*0.5f;
 
@@ -209,7 +211,11 @@ void Game::RenderGame(float dTime)
 			d3d.GetFX().Render(mGameObjects[i]);
 		}
 	}
-	d3d.EndRender();
+
+	UI_t::Instance().Write();
+
+	UI_t::Instance().EndRender(); //end UI rendering
+	d3d.EndRender(); //end all d3d rendering
 }
 
 void Game::Reset()

@@ -16,7 +16,8 @@ public:
 		return instance;
 	}
 	void Write(AvailableFont font = COMIC_SANS, char* msg = "hi", DirectX::SimpleMath::Vector2 pos = {0,0}, DirectX::XMVECTOR colour = Colours::White);
-
+	void BeginRender();
+	void EndRender();
 private:
 	UI_t();
 	~UI_t();
