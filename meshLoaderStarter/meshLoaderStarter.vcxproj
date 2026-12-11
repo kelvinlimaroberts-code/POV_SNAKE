@@ -120,6 +120,7 @@
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="TexCache.cpp" />
     <ClCompile Include="Tile_t.cpp" />
+    <ClCompile Include="UI_t.cpp" />
     <ClCompile Include="WaveBank.cpp" />
     <ClCompile Include="WaveBankReader.cpp" />
     <ClCompile Include="WAVFileReader.cpp" />
@@ -146,6 +147,7 @@
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="TexCache.h" />
     <ClInclude Include="Tile_t.h" />
+    <ClInclude Include="UI_t.h" />
     <ClInclude Include="WaveBankReader.h" />
     <ClInclude Include="WAVFileReader.h" />
     <ClInclude Include="WindowUtils.h" />
