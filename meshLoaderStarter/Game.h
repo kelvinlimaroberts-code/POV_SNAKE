@@ -51,12 +51,7 @@ public:
 	enum GameObjectID { FLOOR, ORANGE, SKYBOX, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
 
 private:
-	//spin some gameObjects around
-	float mAngle = 0;
-	//printing text
-	DirectX::SpriteBatch *mpFontBatch = nullptr;
-	DirectX::SpriteFont *mpFont = nullptr;
-
+	//end message has been selected to be displayed
 	bool mGameOverDisplayed = false;
 	//map
 	Map_t mMap;
@@ -68,7 +63,7 @@ private:
 	//apple
 	short2 applePos = { 1,1 };
 	//game management
-	const float delay = 0.15f;     //i want 0.15f
+	const float delay = 0.15f;     //i want 0.15f for a good speed for the snake to move
 	float elapsedSecs = 0.0f;
 	const float respawnDelay = 8;
 

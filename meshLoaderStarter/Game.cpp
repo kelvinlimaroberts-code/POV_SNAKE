@@ -178,14 +178,11 @@ void Game::RenderGame(float dTime)
 	MyD3D& d3d = WinUtil::Get().GetD3D();
 	d3d.BeginRender(Colours::Black); //start all d3d rendering
 
-	float alpha = 0.5f + sinf(mAngle * 2)*0.5f;
 
 	//setup camera and projections, prep shaders
 	d3d.GetFX().SetPerFrameConsts(d3d.GetDeviceCtx(), mCamera.GetPositionRef());
 	CreateViewMatrix(d3d.GetFX().GetViewMatrix(), mCamera.GetPositionRef(), mCamera.GetTargetRef() , Vector3(0, 1, 0));
 	CreateProjectionMatrix(d3d.GetFX().GetProjectionMatrix(), 0.25f*PI, WinUtil::Get().GetAspectRatio(), 1, 1000.f);
-	Matrix w = Matrix::CreateRotationY(sinf(mAngle));
-	d3d.GetFX().SetPerObjConsts(d3d.GetDeviceCtx(), w);
 
 	//should render skybox check
 	//i only want to render when the player is actually playing the game
