@@ -400,12 +400,13 @@ void Game::OutputQuitMessage()
 	{
 		AudioManager_t::Instance().PlaySFX(SFX::WIN);
 		//display you win yippee
+		UI_t::Instance().SetEndMsgAsWinMsg(true);
 	}
 	else
 	{
 		AudioManager_t::Instance().PlaySFX(SFX::LOSE);
 		//rip bozo
-		//std::cout << "game over. score = " << player.GetScore();
+		UI_t::Instance().SetEndMsgAsWinMsg(false);
 	}
 
 	if (!mCamera.isInDebug()) //set to debug mode so we can see the birdseye view

@@ -24,6 +24,7 @@ public:
 	void WriteStartMessage();
 	void WriteGameOverMessage();
 	void WriteScore(int score);
+	void SetEndMsgAsWinMsg(bool didWin);
 private:
 	UI_t();
 	~UI_t();
@@ -39,5 +40,7 @@ private:
 	//saved messages
 	const char* startMsg = "WASD to Start";
 	const char* gameOverMsg = "Game Over";
+	const char* winMsg = "Somehow you beat this game. Congratualtions";
+	bool showWinMsg = false;
 };
 

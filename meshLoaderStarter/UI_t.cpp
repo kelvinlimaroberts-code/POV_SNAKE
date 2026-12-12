@@ -42,9 +42,18 @@ void UI_t::WriteStartMessage()
 
 void UI_t::WriteGameOverMessage()
 {
-	RECT dim = mpAlgerian->MeasureDrawBounds(gameOverMsg, DirectX::SimpleMath::Vector2(0, 0));
-	DirectX::SimpleMath::Vector2 pos = { (GetScreenSize().x - dim.right) / 2, dim.bottom * 2.f };
-	mpAlgerian->DrawString(mpSpriteBatch, gameOverMsg, pos);
+	if (showWinMsg)
+	{
+		RECT dim = mpAlgerian->MeasureDrawBounds(winMsg, DirectX::SimpleMath::Vector2(0, 0));
+		DirectX::SimpleMath::Vector2 pos = { (GetScreenSize().x - dim.right) / 2, dim.bottom * 2.f };
+		mpAlgerian->DrawString(mpSpriteBatch, winMsg, pos);
+	}
+	else
+	{
+		RECT dim = mpAlgerian->MeasureDrawBounds(gameOverMsg, DirectX::SimpleMath::Vector2(0, 0));
+		DirectX::SimpleMath::Vector2 pos = { (GetScreenSize().x - dim.right) / 2, dim.bottom * 2.f };
+		mpAlgerian->DrawString(mpSpriteBatch, gameOverMsg, pos);
+	}
 }
 
 void UI_t::WriteScore(int score)
@@ -52,6 +61,11 @@ void UI_t::WriteScore(int score)
 	appleImage.Draw(*mpSpriteBatch);
 	DirectX::SimpleMath::Vector2 pos = { appleImage.GetScreenSize().x , appleImage.GetScreenSize().y / 2};
 	Write(COMIC_SANS, std::to_string(score).c_str(), pos);
+}
+
+void UI_t::SetEndMsgAsWinMsg(bool didWin)
+{
+	showWinMsg = didWin;
 }
 
 UI_t::UI_t() : d3d(WinUtil::Get().GetD3D()), appleImage(d3d)
