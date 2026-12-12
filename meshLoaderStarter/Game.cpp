@@ -117,25 +117,13 @@ void Game::Initialise()
 	//identify GRID items ON INIT
 	RegenerateApple();
 
-	//create objects for font rendering
-	MyD3D& d3d = WinUtil::Get().GetD3D();
-	mpFontBatch = new SpriteBatch(&d3d.GetDeviceCtx());
-	assert(mpFontBatch);
-	mpFont = new SpriteFont(&d3d.GetDevice(), L"../bin/data/fonts/algerian.spritefont");
-	assert(mpFont);
+	
+	
 
 	AudioManager_t::Instance().PlayMusic();
 	LoadGameObjects();
 }
 
-void Game::Release()
-{
-	//tidy up rest
-	delete mpFontBatch;
-	mpFontBatch = nullptr;
-	delete mpFont;
-	mpFont = nullptr;
-}
 
 
 

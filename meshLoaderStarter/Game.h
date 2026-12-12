@@ -37,15 +37,9 @@ enum InputValue
 class Game : public Singleton<Game>
 {
 public:
-	//standard stuff
-	Game() {}
-	~Game() {
-		Release();
-	}
 	void Update(float dTime);
 	void Render(float dTime);
 	void Initialise();
-	void Release();
 	LRESULT WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 	//a camera we can push around the scene

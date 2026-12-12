@@ -58,7 +58,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE prevInstance,
 	}
 
 	//tidy up
-	game.Release();
 	d3d.ReleaseD3D(true);
 	return 0;
 }
