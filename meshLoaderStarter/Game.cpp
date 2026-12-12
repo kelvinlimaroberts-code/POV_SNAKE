@@ -248,10 +248,6 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 			mCamera.ToggleDebugMode();
 			mCamera.Relocate();
 			break;
-		case 'p':
-		case 'P':
-			++mPlayer;
-			break;
 		}
 	}
 	//default message handling (resize window, full screen, etc)
@@ -381,7 +377,7 @@ bool Game::TakeInputKey()
 void Game::OutputQuitMessage()
 {
 	AudioManager_t::Instance().PlayMusic(false);
-	if (mPlayer.GetScore() >= gGridSize * gGridSize)
+	if (mPlayer.GetScore() >= (gGridSize-2) * (gGridSize-2))
 	{
 		AudioManager_t::Instance().PlaySFX(SFX::WIN);
 		//display you win yippee
@@ -405,7 +401,7 @@ void Game::OutputQuitMessage()
 
 bool Game::GameIsRunning()
 {
-	return mPlayer.HasLife() && mPlayer.GetScore()<gGridSize*gGridSize;
+	return mPlayer.HasLife() && mPlayer.GetScore()<(gGridSize-2)*(gGridSize-2);
 }
 
 
