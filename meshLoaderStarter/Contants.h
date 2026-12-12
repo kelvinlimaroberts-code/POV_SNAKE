@@ -17,6 +17,7 @@ struct float2
 constexpr short tileSize = 1;
 
 constexpr short gGridSize = 22;
+constexpr short gPlayableArea = (gGridSize - 2) * (gGridSize - 2);
 
 
 //TILE CONSTANTS

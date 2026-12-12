@@ -211,8 +211,8 @@ void Game::RenderGame(float dTime)
 	}
 	else
 	{
-		UI_t::Instance().WriteScore(mPlayer.GetScore());	//display score
 	}
+		UI_t::Instance().WriteScore(mPlayer.GetScore());	//display score
 	UI_t::Instance().EndRender(); //end UI rendering
 	d3d.EndRender(); //end all d3d rendering
 }
@@ -377,7 +377,7 @@ bool Game::TakeInputKey()
 void Game::OutputQuitMessage()
 {
 	AudioManager_t::Instance().PlayMusic(false);
-	if (mPlayer.GetScore() >= (gGridSize-2) * (gGridSize-2))
+	if (mPlayer.GetScore() >= gPlayableArea)
 	{
 		AudioManager_t::Instance().PlaySFX(SFX::WIN);
 		//display you win yippee
@@ -401,7 +401,7 @@ void Game::OutputQuitMessage()
 
 bool Game::GameIsRunning()
 {
-	return mPlayer.HasLife() && mPlayer.GetScore()<(gGridSize-2)*(gGridSize-2);
+	return mPlayer.HasLife() && mPlayer.GetScore()<(gPlayableArea);
 }
 
 
@@ -412,15 +412,13 @@ void Game::FactorCollisions(short2 nextPos)
 	switch (mMap.GetIdentityOfItem(nextPos))
 	{
 	case WALL:
+	case SNAKE_BODY:
 		mPlayer.HasLife() = false;
 		break;
 	case APPLE:
 		RegenerateApple();
 		AudioManager_t::Instance().PlaySFX(SFX::CRUNCH);
 		++mPlayer;
-		break;
-	case SNAKE_BODY:
-		mPlayer.HasLife() = false;
 		break;
 	}
 }
@@ -447,10 +445,7 @@ void Game::RegenerateApple()
 
 	if (mGameObjects.size() > 0) //check if there is a possible game object to move?
 	{
-		if (mGameObjects[GameObjectID::ORANGE].GetIsActive()) //move the game object if it is active
-		{
-			mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
-		}
+		mGameObjects[GameObjectID::ORANGE].SetPosition(Short2ToVec3(applePos));
 	}
 }
 

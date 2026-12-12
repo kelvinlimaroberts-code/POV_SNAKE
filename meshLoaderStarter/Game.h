@@ -47,8 +47,7 @@ public:
 
 	//stick all gameObjects in a vector and use an enum to index them
 	std::vector<GameObject_t> mGameObjects;
-	static constexpr int TotalSegments = gGridSize*gGridSize;
-	enum GameObjectID { FLOOR, ORANGE, SKYBOX, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
+	enum GameObjectID { FLOOR, ORANGE, SKYBOX, SEGMENT, TOTAL = SEGMENT + gPlayableArea+1 }; //always have segment as the penultimate for this logic to work
 
 private:
 	//end message has been selected to be displayed
@@ -77,12 +76,16 @@ private:
 	void Reset();
 	
 	//returns true if wasd was pressed
+	//also converts the last input key into a direction for the snake
 	bool TakeInputKey();	
-	//other useful funcs
+	//register which end message should be displayed
 	void OutputQuitMessage();
+	//get the play state of the game
 	bool GameIsRunning();
+	//factor all map collisions, and take action based on the collision between things
 	void FactorCollisions(short2 nextPos);
 	void GenerateRandomPos(short2&);
+	//registers the apple in a new random position and moves the model too
 	void RegenerateApple();
 	
 };
