@@ -75,8 +75,6 @@ private:
 	void RenderGame(float dTime);
 	//restart game
 	void Reset();
-
-	
 	
 	//returns true if wasd was pressed
 	bool TakeInputKey();	

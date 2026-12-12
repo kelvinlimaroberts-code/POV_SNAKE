@@ -116,10 +116,6 @@ void Game::Initialise()
 	srand(time(0));   //generate seed
 	//identify GRID items ON INIT
 	RegenerateApple();
-
-	
-	
-
 	AudioManager_t::Instance().PlayMusic();
 	LoadGameObjects();
 }
@@ -251,6 +247,10 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 		case ' ':
 			mCamera.ToggleDebugMode();
 			mCamera.Relocate();
+			break;
+		case 'p':
+		case 'P':
+			++mPlayer;
 			break;
 		}
 	}
