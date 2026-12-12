@@ -54,7 +54,7 @@ public:
 	//stick all gameObjects in a vector and use an enum to index them
 	std::vector<GameObject_t> mGameObjects;
 	static constexpr int TotalSegments = gGridSize*gGridSize;
-	enum GameObjectID { FLOOR, ORANGE, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
+	enum GameObjectID { FLOOR, ORANGE, SKYBOX, SEGMENT, TOTAL = SEGMENT + TotalSegments }; //always have segment as the penultimate for this logic to work
 
 private:
 	//spin some gameObjects around

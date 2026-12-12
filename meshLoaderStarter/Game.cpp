@@ -52,6 +52,8 @@ void Game::LoadGameObjects()
 	appleMesh.CreateFrom("data/snakeStuff/apple.fbx", d3d);
 	Mesh_t& sphereMesh = d3d.GetMeshMgr().CreateMesh("sphere");
 	sphereMesh.CreateFrom("data/snakeStuff/sphere.obj", d3d);
+	Mesh_t& skyMesh = d3d.GetMeshMgr().CreateMesh("sky");
+	skyMesh.CreateFrom("data/snakeStuff/inverted-sphere.obj", d3d);
 
 	Material_t mat; //a temporary place to hold material data when we are initialising
 
@@ -64,16 +66,15 @@ void Game::LoadGameObjects()
 	mGameObjects[GameObjectID::FLOOR].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::FLOOR].SetActive();
 
-	////back wall
-	//Setup(mGameObjects[GameObjectID::BACK_WALL], quadMesh, Vector3(3, 1, 1.5f), Vector3(0, 0.5f, 3), Vector3(-PI/2, 0, 0));
-	//mat.gfxData.Set(Vector4(1, 1, 1, 0), Vector4(1, 1, 1, 0), Vector4(1, 1, 1, 1));
-	//mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(),"wall.dds");
-	//mat.texture = "wall.dds";
-	//mGameObjects[GameObjectID::BACK_WALL].SetOverrideMat(&mat);
+	//sky
+	Setup(mGameObjects[GameObjectID::SKYBOX], skyMesh, 128, Vector3(0,0,0), Vector3(0, 0, 0));
+	mat = mGameObjects[GameObjectID::SKYBOX].GetMesh().GetSubMesh(0).material;
+	mat.gfxData.Set(Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 1));
+	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "snakeStuff/jungle.dds");
+	mat.texture = "snakeStuff/jungle.dds";
+	mGameObjects[GameObjectID::SKYBOX].SetOverrideMat(&mat);
+	mGameObjects[GameObjectID::SKYBOX].SetActive();
 
-	////left wall
-	//Setup(mGameObjects[GameObjectID::LEFT_WALL], quadMesh, Vector3(3, 1, 1.5f), Vector3(-3, 0.5f, 0), Vector3(-PI/2, -PI/2, 0));
-	//mGameObjects[GameObjectID::LEFT_WALL].SetOverrideMat(&mat);
 
 	//the sun
 	d3d.GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3(0.47f, 0.47f, 0.47f), Vector3(0.5f, 0.5f, 0.5f), Vector3(0.25f, 0.25f, 0.25f));
@@ -188,7 +189,6 @@ void Game::RenderGame(float dTime)
 {
 	MyD3D& d3d = WinUtil::Get().GetD3D();
 	d3d.BeginRender(Colours::Black); //start all d3d rendering
-	UI_t::Instance().BeginRender(); //start UI rendering
 
 	float alpha = 0.5f + sinf(mAngle * 2)*0.5f;
 
@@ -198,6 +198,10 @@ void Game::RenderGame(float dTime)
 	CreateProjectionMatrix(d3d.GetFX().GetProjectionMatrix(), 0.25f*PI, WinUtil::Get().GetAspectRatio(), 1, 1000.f);
 	Matrix w = Matrix::CreateRotationY(sinf(mAngle));
 	d3d.GetFX().SetPerObjConsts(d3d.GetDeviceCtx(), w);
+
+	//should render skybox check
+	//i only want to render when the player is actually playing the game
+	mGameObjects[SKYBOX].SetActive(!(mCamera.isInDebug() || mPlayer.GetDirection() == NO_DIR) && GameIsRunning());
 
 
 	//debugging check
@@ -213,7 +217,9 @@ void Game::RenderGame(float dTime)
 		}
 	}
 
-	//ui logic
+
+	//ui logic. always do this last
+	UI_t::Instance().BeginRender(); //start UI rendering
 	if (!GameIsRunning())				
 	{
 		UI_t::Instance().WriteGameOverMessage();		//display end message
@@ -226,9 +232,6 @@ void Game::RenderGame(float dTime)
 	{
 		UI_t::Instance().WriteScore(mPlayer.GetScore());	//display score
 	}
-
-	
-
 	UI_t::Instance().EndRender(); //end UI rendering
 	d3d.EndRender(); //end all d3d rendering
 }
