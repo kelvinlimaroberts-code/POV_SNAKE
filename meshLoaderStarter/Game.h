@@ -38,7 +38,7 @@ class Game : public Singleton<Game>
 {
 public:
 	void Update(float dTime);
-	void Render(float dTime);
+	void Render();
 	void Initialise();
 	LRESULT WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
@@ -71,7 +71,7 @@ private:
 	//load all models
 	void LoadGameObjects();
 	//separate out in-game rendering
-	void RenderGame(float dTime);
+	void RenderGame();
 	//restart game
 	void Reset();
 	

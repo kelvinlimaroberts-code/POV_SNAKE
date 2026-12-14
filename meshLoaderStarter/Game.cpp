@@ -100,7 +100,7 @@ void Game::LoadGameObjects()
 	//the apple
 	float appleScale = 1.f;
 	Vector3 applePosition = Short2ToVec3(applePos);
-	Setup(mGameObjects[GameObjectID::ORANGE], appleMesh, 1, applePosition , defaultRotation);
+	Setup(mGameObjects[GameObjectID::ORANGE], appleMesh, appleScale, applePosition , defaultRotation);
 	Vector4 appleDiffuse(1, 0.f, 0.f, 0);
 	Vector4 appleAmbient(1, 0.5f, 0.5f, 0);
 	Vector4 appleSpecular(1, 1, 1, 1);
@@ -188,12 +188,12 @@ void Game::Update(float dTime)
 	
 }
 
-void Game::Render(float dTime)
+void Game::Render()
 {
-	RenderGame(dTime); //separate it out? assuming other things will be added
+	RenderGame(); //separate it out? assuming other things will be added
 }
 
-void Game::RenderGame(float dTime)
+void Game::RenderGame()
 {
 	MyD3D& d3d = WinUtil::Get().GetD3D();
 	d3d.BeginRender(Colours::Black); //start all d3d rendering
@@ -235,8 +235,8 @@ void Game::RenderGame(float dTime)
 	}
 	else
 	{
-	}
 		UI_t::Instance().WriteScore(mPlayer.GetScore());	//display score
+	}
 	UI_t::Instance().EndRender(); //end UI rendering
 	d3d.EndRender(); //end all d3d rendering
 }
@@ -279,7 +279,7 @@ bool Game::TakeInputKey()
 {
 	//return true if wasd pressed
 
-	//if (the player hasnt selected a direction yet on the start of the game)
+	//if (the player hasn't selected a direction yet on the start of the game)
 	//	then keep inputs as original NWSE to WASD
 	//else // we must be in POV Mode
 	//	W and S dont matter
