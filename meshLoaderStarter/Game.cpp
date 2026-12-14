@@ -57,19 +57,33 @@ void Game::LoadGameObjects()
 
 	Material_t mat; //a temporary place to hold material data when we are initialising
 
+	//defaults
+	Vector3 defaultPosition(0, 0, 0);
+	Vector3 defaultRotation(0, 0, 0);
+
+
 	//quad wood floor
-	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, Vector3(gGridSize/2-1, 1, gGridSize/2-1), Vector3(0, -0.6f, 0), Vector3(0, 0, 0));
+	Vector3 floorSize(gGridSize / 2 - 1, 1, gGridSize / 2 - 1);
+	Vector3 floorPos(0, -0.6f, 0);
+	Setup(mGameObjects[GameObjectID::FLOOR], quadMesh, floorSize, floorPos, defaultRotation);
 	mat = mGameObjects[GameObjectID::FLOOR].GetMesh().GetSubMesh(0).material;
-	mat.gfxData.Set(Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 1));
+	Vector4 floorDiffuse(0.9f, 0.8f, 0.8f, 0);
+	Vector4 floorAmbient(0.9f, 0.8f, 0.8f, 0);
+	Vector4 floorSpecular(0.9f, 0.8f, 0.8f, 1);
+	mat.gfxData.Set(floorDiffuse, floorAmbient, floorSpecular);
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "floor.dds");
 	mat.texture = "floor.dds";
 	mGameObjects[GameObjectID::FLOOR].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::FLOOR].SetActive();
 
 	//sky
-	Setup(mGameObjects[GameObjectID::SKYBOX], skyMesh, 128, Vector3(0,0,0), Vector3(0, 0, 0));
+	float skyScale = 128.f;
+	Setup(mGameObjects[GameObjectID::SKYBOX], skyMesh, skyScale, defaultPosition, defaultRotation);
 	mat = mGameObjects[GameObjectID::SKYBOX].GetMesh().GetSubMesh(0).material;
-	mat.gfxData.Set(Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 0), Vector4(0.9f, 0.8f, 0.8f, 1));
+	Vector4 skyDiffuse(0.9f, 0.8f, 0.8f, 0);
+	Vector4 skyAmbient = skyDiffuse;
+	Vector4 skySpecular(0.9f, 0.8f, 0.8f, 1);
+	mat.gfxData.Set(skyDiffuse, skyAmbient, skySpecular);
 	mat.pTextureRV = d3d.GetCache().LoadTexture(&d3d.GetDevice(), "snakeStuff/jungle.dds");
 	mat.texture = "snakeStuff/jungle.dds";
 	mGameObjects[GameObjectID::SKYBOX].SetOverrideMat(&mat);
@@ -77,34 +91,45 @@ void Game::LoadGameObjects()
 
 
 	//the sun
-	d3d.GetFX().SetupDirectionalLight(0, true, Vector3(-0.7f, -0.7f, 0.7f), Vector3(0.47f, 0.47f, 0.47f), Vector3(0.5f, 0.5f, 0.5f), Vector3(0.25f, 0.25f, 0.25f));
+	Vector3 sunDirection(-0.7f, -0.7f, 0.7f);
+	Vector3 sunDiffuse(0.47f, 0.47f, 0.47f);
+	Vector3 sunAmbient(0.5f, 0.5f, 0.5f);
+	Vector3 sunSpecular(0.25f, 0.25f, 0.25f);
+	d3d.GetFX().SetupDirectionalLight(0, true, sunDirection,sunDiffuse , sunAmbient, sunSpecular );
 
 	//the apple
-	Setup(mGameObjects[GameObjectID::ORANGE], appleMesh, 1, Short2ToVec3(applePos) , Vector3(0, 0, 0));
-	mat.gfxData.Set(Vector4(1, 0.f, 0.f, 0), Vector4(1, 0.5f, 0.5f, 0), Vector4(1, 1, 1, 1)); //red
+	float appleScale = 1.f;
+	Vector3 applePosition = Short2ToVec3(applePos);
+	Setup(mGameObjects[GameObjectID::ORANGE], appleMesh, 1, applePosition , defaultRotation);
+	Vector4 appleDiffuse(1, 0.f, 0.f, 0);
+	Vector4 appleAmbient(1, 0.5f, 0.5f, 0);
+	Vector4 appleSpecular(1, 1, 1, 1);
+	mat.gfxData.Set(appleDiffuse, appleAmbient, appleSpecular); //red
 	mGameObjects[GameObjectID::ORANGE].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::ORANGE].SetActive();
 	
 	//THE SEGMENTS
 	//set up head segment
-	Setup(mGameObjects[GameObjectID::SEGMENT], sphereMesh, 0.5f, Short2ToVec3(mPlayer.GetPosition()), Vector3(0, 0, 0));
+	float snakeScale = 0.5f;
+	Vector3 snakePosition(Short2ToVec3(mPlayer.GetPosition()));
+	Setup(mGameObjects[GameObjectID::SEGMENT], sphereMesh, snakeScale, snakePosition , defaultRotation);
 	mat = mGameObjects[GameObjectID::SEGMENT].GetMesh().GetSubMesh(0).material;
-	Vector4 diff, amb, spec;
-	diff = Vector4(0.2f, 0.9f, 0.2f, 0);
-	amb = Vector4(0.4f, 0.9f, 0.7f, 0);
-	spec = Vector4(0.5f, 0.7f, 0.7f, 1);
-	mat.gfxData.Set(diff, amb , spec); //green
+	Vector4 snakeDiffuse, snakeAmbient, snakeSpecular;
+	snakeDiffuse = Vector4(0.2f, 0.9f, 0.2f, 0);
+	snakeAmbient = Vector4(0.4f, 0.9f, 0.7f, 0);
+	snakeSpecular = Vector4(0.5f, 0.7f, 0.7f, 1);
+	mat.gfxData.Set(snakeDiffuse, snakeAmbient , snakeSpecular); //green
 	mGameObjects[GameObjectID::SEGMENT].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::SEGMENT].SetActive();
 	mPlayer.BodyParts[0] = &mGameObjects[GameObjectID::SEGMENT]; //put the segment body object into the array of body parts
 	//set up body segments
+	Vector3 segmentPosition(-2,-2,-2);
 	for (size_t i = 1; i < GameObjectID::TOTAL - GameObjectID::SEGMENT; i++)
 	{
-		Setup(mGameObjects[GameObjectID::SEGMENT + i], sphereMesh, 0.5f, Vector3(-2,-2,-2), Vector3(0, 0, 0));
-		diff.z = (i / (float)(GameObjectID::TOTAL - GameObjectID::SEGMENT)); //make it more blue towards the end of the snake
-		mat.gfxData.Set(diff, amb, spec); //custom colour
+		Setup(mGameObjects[GameObjectID::SEGMENT + i], sphereMesh, snakeScale, segmentPosition, defaultRotation);
+		snakeDiffuse.z = (i / (float)(GameObjectID::TOTAL - GameObjectID::SEGMENT)); //make it more blue towards the end of the snake
+		mat.gfxData.Set(snakeDiffuse, snakeAmbient, snakeSpecular); //custom colour
 		mGameObjects[GameObjectID::SEGMENT + i].SetOverrideMat(&mat);
-		//mGameObjects[GameObjectID::SEGMENT + i].SetActive();
 		mPlayer.BodyParts[i] = &mGameObjects[GameObjectID::SEGMENT + i]; //put the segment body object into the array of body parts
 	}
 
