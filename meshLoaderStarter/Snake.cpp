@@ -38,7 +38,7 @@ void Snake_t::DestroyTail()
 {
     while (GetTail()->pPrevSegment != nullptr) //check if the segment is the head
     {
-        --*this;   //delete everything in linked list
+        --*this;   //delete everything but the head in linked list
     }
 }
 

@@ -11,11 +11,9 @@ public:
 	
 private:
 	GridItem id = EMPTY;
-	char displayValue = ' ';
-	
+	char displayValue = ' ';  //this was originally used for the console version of the game, but is now used for debugging purposes
 };
 
-class GameObject_t;				//forward declaration to allow for pointers
 
 class Segment_t : public Tile_t
 {
@@ -24,7 +22,7 @@ public:
 	Segment_t(Segment_t&) = delete;
 	Segment_t(Segment_t&&) = delete;
 
-	Segment_t(Segment_t* prevSeg, const int bodyID);
+	Segment_t(Segment_t* prevSeg, const int bodyID); //only this constuctor should be used for the linked list system to work
 	void SetPos(const short2& newPos);
 	const short2 GetPos() const;
 	const short2 GetPrevPos() const;

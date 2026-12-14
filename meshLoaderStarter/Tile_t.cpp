@@ -36,12 +36,12 @@ const char Tile_t::GetDisplayValue() const
 	return displayValue;
 }
 
+
+//SEGMENT
 Segment_t::Segment_t(Segment_t* prevSeg, const int bodyID) : pPrevSegment(prevSeg), BodyID(bodyID)
 {
 	SetID(SNAKE_BODY);
 }
-
-
 
 void Segment_t::SetPos(const short2& newPos)
 {
