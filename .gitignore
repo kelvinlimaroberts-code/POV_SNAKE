@@ -8,7 +8,7 @@
 *.sln.docstates
 *.cso
 *.dll
-![Bb]in/assimp-vc140-mt.dll
+![Bb]in/assimp-vc143-mt.dll
 ![Bb]in/data/the_rock/TheRock2.obj
 
 # User-specific files (MonoDevelop/Xamarin Studio)
@@ -54,7 +54,6 @@ artifacts/
 *_i.h
 *.ilk
 *.meta
-*.obj
 *.pch
 *.pdb
 *.pgc
