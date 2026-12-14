@@ -41,4 +41,20 @@ DirectX::SimpleMath::Vector3& Camera_t::GetTargetRef()
 	return target;
 }
 
+const DirectX::SimpleMath::Vector3& Camera_t::GetCameraUp() const
+{
+	return CameraUp;
+}
+
+const float Camera_t::GetNearZ() const
+{
+	return NearZ;
+}
+
+const float Camera_t::GetFarZ() const
+{
+	return FarZ;
+}
+
+
 

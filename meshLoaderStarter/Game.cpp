@@ -201,8 +201,8 @@ void Game::RenderGame(float dTime)
 
 	//setup camera and projections, prep shaders
 	d3d.GetFX().SetPerFrameConsts(d3d.GetDeviceCtx(), mCamera.GetPositionRef());
-	CreateViewMatrix(d3d.GetFX().GetViewMatrix(), mCamera.GetPositionRef(), mCamera.GetTargetRef() , Vector3(0, 1, 0));
-	CreateProjectionMatrix(d3d.GetFX().GetProjectionMatrix(), 0.25f*PI, WinUtil::Get().GetAspectRatio(), 1, 1000.f);
+	CreateViewMatrix(d3d.GetFX().GetViewMatrix(), mCamera.GetPositionRef(), mCamera.GetTargetRef() , mCamera.GetCameraUp());
+	CreateProjectionMatrix(d3d.GetFX().GetProjectionMatrix(), 0.25f*PI, WinUtil::Get().GetAspectRatio(), mCamera.GetNearZ(), mCamera.GetFarZ());
 
 	//should render skybox check
 	//i only want to render when the player is actually playing the game
@@ -254,7 +254,6 @@ void Game::Reset()
 //push the camera around and check for exit
 LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
-	const float camInc = 200.f * GetElapsedSec();
 	//do something game specific here
 	switch (msg)
 	{
