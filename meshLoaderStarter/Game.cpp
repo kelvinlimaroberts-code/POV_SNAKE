@@ -267,10 +267,6 @@ LRESULT Game::WindowsMssgHandler(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPar
 		case 'Q':
 			PostQuitMessage(0);
 			return 0;
-		case ' ':
-			mCamera.ToggleDebugMode();
-			mCamera.Relocate();
-			break;
 		}
 	}
 	//default message handling (resize window, full screen, etc)
@@ -391,9 +387,9 @@ bool Game::TakeInputKey()
 			break;
 		}
 	}
-	if (lastKeyPress == ' ')
+	if (lastKeyPress == NULL)
 		wasdPressed = false;
-	lastKeyPress = ' ';
+	lastKeyPress = NULL;
 	return wasdPressed;
 }
 
@@ -418,7 +414,6 @@ void Game::OutputQuitMessage()
 		mCamera.SetDebugMode(true);
 		mCamera.Relocate();
 	}
-
 	mGameOverDisplayed = true;
 }
 
