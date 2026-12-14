@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="AudioManager_t" Collapsed="true">
+    <Position X="9.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAAAgAAQAAAAIAAAEQQBAAEAAAQAAgIDAAAAA=</HashCode>
+      <FileName>AudioManager_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Camera_t" Collapsed="true">
+    <Position X="14.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQgAAAAAAAAAAAgIAAEIAAAAAFAAAEAAAEAAAAAQAA=</HashCode>
+      <FileName>Camera_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MyD3D" Collapsed="true">
+    <Position X="13" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QCAAAYAACMgEoIgKYIABABANgCIQEApIAAQAYBAAQAk=</HashCode>
+      <FileName>D3D.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Game" Collapsed="true">
+    <Position X="7.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQIAAACAIABBWAAAAAAAQgAAgCAAADgoBAAACFAEgA=</HashCode>
+      <FileName>Game.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Map_t" Collapsed="true">
+    <Position X="16.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAQAAAACAAAAAAAgACCACAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Map_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SubMesh" Collapsed="true">
+    <Position X="11.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAAQAAAAAAABAACAAAAAAAAACAABBAAAA=</HashCode>
+      <FileName>Mesh.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Mesh_t" Collapsed="true">
+    <Position X="11.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAABAAAAgQAAAAAgAAAAAAAAAAAAAAAAggABACAAQ=</HashCode>
+      <FileName>Mesh.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="MeshMgr" Collapsed="true">
+    <Position X="11.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAABAAAAAAAAAAAAAAAAAgAAAAAAABEAAAA=</HashCode>
+      <FileName>Mesh.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="GameObject_t" Collapsed="true">
+    <Position X="14.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAIAAAFDCBAQAAAAAAAAAEAAAACgEAIAAgAIACAgA=</HashCode>
+      <FileName>Model.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Singleton&lt;T&gt;" Collapsed="true">
+    <Position X="7.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAABAAACAAAAAAAAAAAEAAAAgAAAQAAA=</HashCode>
+      <FileName>Singleton.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Snake_t" Collapsed="true">
+    <Position X="16.5" Y="1.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AkAAAAIAACIIAARAQAEIAAAChgUAABAIAICAoAAAAEA=</HashCode>
+      <FileName>Snake.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Sprite" Collapsed="true">
+    <Position X="14.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>mAAAAABABQAAAgAQEACAAAiiAABAkAAQIAIgIgAAAAg=</HashCode>
+      <FileName>Sprite.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TexCache" Collapsed="true">
+    <Position X="13" Y="2.5" Width="1.5" />
+    <NestedTypes>
+      <Struct Name="TexCache::Data" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>TexCache.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Struct>
+      <Typedef Name="TexCache::MyMap" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>TexCache.h</NewMemberFileName>
+        </TypeIdentifier>
+      </Typedef>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>CAAEAEAAAAAAAABAAAAAAAAAAAAAAAQAAAAAABAAAoA=</HashCode>
+      <FileName>TexCache.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Tile_t" Collapsed="true">
+    <Position X="18.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAIAAAAAAAAAAAAAAAAgAIAAAAAAAAAAAAAAAAAAgA=</HashCode>
+      <FileName>Tile_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Segment_t" Collapsed="true">
+    <Position X="18.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIAAAAAgiAAAAAAIAAAAAIgAAgAAAAAAAAAAwAAAAAA=</HashCode>
+      <FileName>Tile_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UI_t" Collapsed="true">
+    <Position X="14.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAYIACAAAgAAAAQAIAQAgAAAAAADAQAEgCAGIAAE=</HashCode>
+      <FileName>UI_t.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="WinUtil" Collapsed="true">
+    <Position X="13" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ICAAAACEEAAIBBhCYAAAAARAAAAAAAAIAAAhAAAEAAI=</HashCode>
+      <FileName>WindowUtils.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="FX::MyFX" Collapsed="true">
+    <Position X="13" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IBABiAIAAAEAAAgSAAAAgBAEADASiAhAjRACABBgBAQ=</HashCode>
+      <FileName>FX.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DirectX::SoundEffectInstanceBase" Collapsed="true">
+    <Position X="9.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEhSEICCIAApQAAACAAAAABIEAQAACEoAQgJgwgAAE=</HashCode>
+      <FileName>SoundCommon.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Enum Name="SFX" Collapsed="true">
+    <Position X="9.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAEAAABAAAAAAAAAABAA=</HashCode>
+      <FileName>AudioManager_t.h</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="GridItem" Collapsed="true">
+    <Position X="18.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAIAEAAAAAAAAAAABCAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contants.h</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="DirectionValue" Collapsed="true">
+    <Position X="16.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAQAAAAAAAAAEAAAAAAABAAAAAAAAAAAQAAAgAAAA=</HashCode>
+      <FileName>Contants.h</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="InputValue" Collapsed="true">
+    <Position X="13" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAhgAgAIYAIAAAAQAAAAAA=</HashCode>
+      <FileName>Game.h</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="AvailableFont" Collapsed="true">
+    <Position X="14.75" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAIAAAAAAAA=</HashCode>
+      <FileName>UI_t.h</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

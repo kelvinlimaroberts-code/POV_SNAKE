@@ -45,7 +45,7 @@ void Game::LoadGameObjects()
 	//create an array of TOTAL GameObjects
 	GameObject_t m;
 	mGameObjects.insert(mGameObjects.begin(), GameObjectID::TOTAL, m);
-	//get a quad and cube mesh ready. also the dragon
+	//get a quad and cube mesh ready. also the my other models
 	Mesh_t& quadMesh = BuildQuad(d3d.GetMeshMgr());
 	Mesh_t& cubeMesh = BuildCube(d3d.GetMeshMgr());
 	Mesh_t& appleMesh = d3d.GetMeshMgr().CreateMesh("apple");
@@ -84,9 +84,8 @@ void Game::LoadGameObjects()
 	mat.gfxData.Set(Vector4(1, 0.f, 0.f, 0), Vector4(1, 0.5f, 0.5f, 0), Vector4(1, 1, 1, 1)); //red
 	mGameObjects[GameObjectID::ORANGE].SetOverrideMat(&mat);
 	mGameObjects[GameObjectID::ORANGE].SetActive();
-
 	
-	//the segments
+	//THE SEGMENTS
 	//set up head segment
 	Setup(mGameObjects[GameObjectID::SEGMENT], sphereMesh, 0.5f, Short2ToVec3(mPlayer.GetPosition()), Vector3(0, 0, 0));
 	mat = mGameObjects[GameObjectID::SEGMENT].GetMesh().GetSubMesh(0).material;
